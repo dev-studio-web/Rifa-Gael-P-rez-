@@ -89,33 +89,19 @@
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
     <!-- =====================================================================
-         1. BARRA SUPERIOR COMPACTA (Sorteo + Enlace Google Sheets + Actualizar)
+         1. BARRA SUPERIOR LIMPIA (Solo información del sorteo y disponibles)
          ===================================================================== -->
     <header class="sticky top-0 z-30 bg-red-950/95 backdrop-blur-md border-b border-amber-400/25 shadow-lg">
         <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-100 truncate">
                 <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
                 <span class="truncate"><strong>Lotería del Táchira</strong> • 10:00 PM</span>
-                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-bold shrink-0">
-                    <span id="available-count-badge">1000</span> disp.
-                </span>
             </div>
 
-            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <span id="sync-status-text" class="hidden md:inline text-[11px] text-amber-200/80 font-medium">
-                    Listo para conectar
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                    <span id="available-count-badge">1000</span> disponibles
                 </span>
-
-                <!-- Botón para pegar o cambiar el enlace de Google Sheets al instante -->
-                <button onclick="openSheetModal()" class="inline-flex items-center gap-1.5 text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 font-bold transition active:scale-95" title="Colocar enlace CSV de Google Sheets">
-                    <i data-lucide="sheet" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span>Enlace Sheets</span>
-                </button>
-
-                <button onclick="syncWithGoogleSheet(true)" class="inline-flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-full border border-white/20 font-bold transition active:scale-95" title="Actualizar disponibilidad">
-                    <i data-lucide="refresh-cw" id="sync-icon" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span class="hidden sm:inline">Actualizar</span>
-                </button>
             </div>
         </div>
     </header>
@@ -123,38 +109,38 @@
     <!-- =====================================================================
          2. PREMIOS Y TABLA PROTAGONISTA DE LOS 1,000 NÚMEROS
          ===================================================================== -->
-    <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 sm:pt-6 space-y-5">
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-3 sm:pt-5 space-y-4">
 
         <!-- Título y Tarjetas de Premios -->
         <section class="text-center">
-            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white flyer-shadow leading-tight">
-                Gran Rifa <span class="text-amber-300">Navideña</span> <span class="block sm:inline text-xl sm:text-3xl text-amber-100 font-semibold">De Gael Pérez</span>
+            <h1 class="font-display text-2xl sm:text-5xl font-bold text-white flyer-shadow leading-tight">
+                Gran Rifa <span class="text-amber-300">Navideña</span> <span class="block sm:inline text-lg sm:text-3xl text-amber-100 font-semibold">De Gael Pérez</span>
             </h1>
 
-            <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-                <div class="rounded-2xl bg-red-950/90 border-2 border-amber-400 p-2.5 sm:p-3 shadow-lg">
+            <div class="mt-3 grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+                <div class="rounded-2xl bg-red-950/90 border-2 border-amber-400 p-2 sm:p-3 shadow-lg">
                     <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">1er Premio</span>
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">1.000$</span>
+                    <span class="font-display text-xl sm:text-3xl font-bold text-white">1.000$</span>
                 </div>
-                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2.5 sm:p-3 shadow">
+                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2 sm:p-3 shadow">
                     <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200">2do Premio</span>
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">250$</span>
+                    <span class="font-display text-xl sm:text-3xl font-bold text-white">250$</span>
                 </div>
-                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2.5 sm:p-3 shadow">
+                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2 sm:p-3 shadow">
                     <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200">3er Premio</span>
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">150$</span>
+                    <span class="font-display text-xl sm:text-3xl font-bold text-white">150$</span>
                 </div>
-                <div class="rounded-2xl emerald-gradient border-2 border-amber-300/80 p-2.5 sm:p-3 shadow-lg flex flex-col justify-center">
+                <div class="rounded-2xl emerald-gradient border-2 border-amber-300/80 p-2 sm:p-3 shadow-lg flex flex-col justify-center">
                     <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-100">Valor Ticket</span>
-                    <span class="font-display text-2xl sm:text-3xl font-bold text-amber-300">3$ <span class="text-xs font-sans font-normal text-white">c/u</span></span>
+                    <span class="font-display text-xl sm:text-3xl font-bold text-amber-300">3$ <span class="text-xs font-sans font-normal text-white">c/u</span></span>
                 </div>
             </div>
 
             <!-- Bono Buchanan's con Barra Dinámica -->
-            <div class="mt-3 rounded-2xl bg-red-950/90 border border-amber-400/50 px-3.5 py-2.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-lg">
-                <div class="flex items-center gap-2.5 text-left">
-                    <div class="w-9 h-9 rounded-xl gold-gradient text-red-950 flex items-center justify-center shrink-0 shadow">
-                        <i data-lucide="gift" class="w-5 h-5"></i>
+            <div class="mt-2.5 rounded-2xl bg-red-950/90 border border-amber-400/50 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-lg">
+                <div class="flex items-center gap-2 text-left">
+                    <div class="w-8 h-8 rounded-xl gold-gradient text-red-950 flex items-center justify-center shrink-0 shadow">
+                        <i data-lucide="gift" class="w-4 h-4"></i>
                     </div>
                     <p class="text-xs sm:text-sm font-semibold text-white leading-snug">
                         El comprador con <span class="text-amber-300 font-extrabold underline">más de 10 tickets</span> se lleva una <span class="text-amber-300 font-extrabold">botella de Buchanan's</span> el día del sorteo.
@@ -177,11 +163,11 @@
              ===================================================================== -->
         <section id="board-section" class="bg-white text-gray-900 rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden">
             
-            <div class="bg-gray-50 border-b border-gray-200 p-3.5 sm:p-5 space-y-3">
+            <div class="bg-gray-50 border-b border-gray-200 p-3 sm:p-5 space-y-2.5">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                        <h2 class="font-display text-xl sm:text-2xl font-bold text-red-900 flex items-center gap-2">
-                            <i data-lucide="grid-3x3" class="w-6 h-6 text-red-600"></i>
+                        <h2 class="font-display text-lg sm:text-2xl font-bold text-red-900 flex items-center gap-2">
+                            <i data-lucide="grid-3x3" class="w-5 h-5 text-red-600"></i>
                             Tablero Oficial (000 al 999)
                         </h2>
                         <p class="text-xs text-gray-500">
@@ -189,7 +175,7 @@
                         </p>
                     </div>
 
-                    <!-- Leyenda de estados (Color natural, Dorado seleccionado, Naranja apartado/vendido) -->
+                    <!-- Leyenda de estados -->
                     <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
                         <span class="inline-flex items-center gap-1.5 text-gray-700">
                             <span class="w-4 h-4 rounded bg-white border-2 border-gray-300"></span>
@@ -207,7 +193,7 @@
                 </div>
 
                 <!-- Buscador + Azar -->
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
                     <div class="sm:col-span-5 relative">
                         <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                         <input 
@@ -216,14 +202,14 @@
                             maxlength="3" 
                             inputmode="numeric"
                             placeholder="Buscar número (ej: 007, 777)..."
-                            class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-gray-300 rounded-xl font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+                            class="w-full pl-9 pr-8 py-2 text-sm bg-white border border-gray-300 rounded-xl font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-600"
                         >
                         <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
                             <i data-lucide="x" class="w-4 h-4"></i>
                         </button>
                     </div>
 
-                    <div class="sm:col-span-7 flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-xl p-1.5">
+                    <div class="sm:col-span-7 flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-xl p-1">
                         <span class="text-xs font-extrabold text-amber-950 pl-2 flex items-center gap-1 shrink-0">
                             <i data-lucide="dices" class="w-4 h-4 text-amber-600"></i>
                             Azar:
@@ -242,8 +228,8 @@
             </div>
 
             <!-- Cuadrícula de 1,000 Números -->
-            <div class="p-3 sm:p-5 bg-white">
-                <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-10 lg:grid-cols-12 gap-1.5 sm:gap-2 max-h-[540px] overflow-y-auto pr-1 custom-scrollbar"></div>
+            <div class="p-2.5 sm:p-5 bg-white">
+                <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-10 lg:grid-cols-12 gap-1.5 sm:gap-2 max-h-[480px] overflow-y-auto pr-1 custom-scrollbar"></div>
 
                 <div id="no-results-box" class="hidden py-10 text-center">
                     <p class="text-sm font-semibold text-gray-500">No se encontró ningún número con esa búsqueda.</p>
@@ -257,17 +243,17 @@
     <!-- =====================================================================
          4. BARRA FLOTANTE INFERIOR (Total y Botón Reservar)
          ===================================================================== -->
-    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 bg-red-950/95 backdrop-blur-md border-t-2 border-amber-400 px-4 py-3 shadow-2xl transition-transform duration-300">
-        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="bg-amber-400 text-red-950 px-3 py-1.5 rounded-xl text-center shrink-0">
+    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 bg-red-950/95 backdrop-blur-md border-t-2 border-amber-400 px-3 sm:px-4 py-2.5 sm:py-3 shadow-2xl">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+                <div class="bg-amber-400 text-red-950 px-2.5 sm:px-3 py-1.5 rounded-xl text-center shrink-0">
                     <span id="bar-ticket-count" class="block font-display text-lg sm:text-xl font-bold leading-none">0</span>
                     <span class="text-[10px] font-extrabold uppercase">Tickets</span>
                 </div>
                 <div class="min-w-0">
-                    <div class="flex items-baseline gap-2">
+                    <div class="flex items-baseline gap-1.5 sm:gap-2">
                         <span class="text-xs text-amber-200 font-semibold">Total:</span>
-                        <span id="bar-total-usd" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 leading-none">0$</span>
+                        <span id="bar-total-usd" class="font-display text-xl sm:text-3xl font-bold text-amber-300 leading-none">0$</span>
                     </div>
                     <p id="bar-selected-preview" class="text-[11px] sm:text-xs text-gray-300 truncate mt-0.5">
                         Elige tus números en el tablero (3$ c/u)
@@ -275,12 +261,12 @@
                 </div>
             </div>
 
-            <div class="flex items-center gap-2 shrink-0">
-                <button id="bar-clear-btn" onclick="clearClientSelection()" class="hidden px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-red-200 text-xs font-bold border border-white/15 transition">
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="bar-clear-btn" onclick="clearClientSelection()" class="hidden px-2.5 sm:px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-red-200 text-xs font-bold border border-white/15 transition">
                     Limpiar
                 </button>
-                <button id="open-checkout-btn" onclick="openCheckoutModal()" disabled class="px-4 sm:px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-600 disabled:text-gray-300 disabled:cursor-not-allowed text-white font-display text-sm sm:text-base font-bold shadow-lg flex items-center gap-2 transition active:scale-95">
-                    <i data-lucide="ticket" class="w-5 h-5"></i>
+                <button id="open-checkout-btn" onclick="openCheckoutModal()" disabled class="px-3.5 sm:px-6 py-2.5 sm:py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-600 disabled:text-gray-300 disabled:cursor-not-allowed text-white font-display text-xs sm:text-base font-bold shadow-lg flex items-center gap-1.5 sm:gap-2 transition active:scale-95">
+                    <i data-lucide="ticket" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     <span>Reservar Ahora</span>
                 </button>
             </div>
@@ -288,43 +274,568 @@
     </div>
 
     <!-- =====================================================================
-         5. MODAL PARA COLOCAR O PROBAR EL ENLACE DE GOOGLE SHEETS
+         5. MODAL DE CHECKOUT Y COMPROBANTE EN IMAGEN PARA WHATSAPP
          ===================================================================== -->
-    <div id="sheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-white text-gray-900 rounded-3xl max-w-lg w-full shadow-2xl border-2 border-amber-400 overflow-hidden">
-            <div class="bg-red-950 text-white px-5 py-4 flex items-center justify-between">
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
+        <div class="bg-white text-gray-900 rounded-3xl max-w-lg w-full shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
+            <div class="bg-red-950 text-white px-5 py-4 flex items-center justify-between border-b border-amber-400/30">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="sheet" class="w-5 h-5 text-amber-300"></i>
-                    <h3 class="font-display text-lg font-bold">Enlace de Google Sheets (CSV)</h3>
+                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
+                    <h3 class="font-display text-xl font-bold">Tu Comprobante de Rifa</h3>
                 </div>
-                <button onclick="closeSheetModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <form onsubmit="saveSheetUrlFromModal(event)" class="p-5 space-y-3.5">
-                <p class="text-xs text-gray-600 leading-relaxed">
-                    Pega aquí el enlace publicado en formato <strong>CSV (.csv)</strong> de la pestaña <strong>Publico_Web</strong> de tu hoja de Google Drive. También puedes dejarlo fijo en el código dentro de <code>RIFA_CONFIG.SHEET_CSV_URL</code>.
-                </p>
-                <div>
-                    <label class="block text-xs font-extrabold text-gray-800 mb-1">URL CSV de Google Sheets</label>
-                    <input 
-                        type="url" 
-                        id="sheet-url-input" 
-                        placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" 
-                        class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl font-mono text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-600"
-                        required
-                    >
+
+            <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto custom-scrollbar">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-xs font-extrabold text-gray-700 mb-1">Tu Nombre y Apellido</label>
+                        <input type="text" id="buyer-name" oninput="refreshReceiptPreview()" placeholder="Ej: Carlos Rodríguez" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-extrabold text-gray-700 mb-1">Tu Teléfono (Opcional)</label>
+                        <input type="tel" id="buyer-phone" oninput="refreshReceiptPreview()" placeholder="Ej: 0414-1234567" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-red-600">
+                    </div>
                 </div>
-                <div class="flex items-center justify-end gap-2 pt-1">
-                    <button type="button" onclick="closeSheetModal()" class="px-4 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold">
-                        Cancelar
+
+                <div class="bg-gray-100 p-2.5 rounded-2xl border border-gray-200 text-center">
+                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Vista previa de tu captura comprobante</p>
+                    <img id="receipt-preview-img" alt="Comprobante de Rifa" class="w-full rounded-xl shadow-md border border-gray-300 mx-auto">
+                </div>
+
+                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-950 space-y-1">
+                    <p class="font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                        ¿Cómo finalizar tu compra?
+                    </p>
+                    <p>1. Pulsa el botón verde: se descargará automáticamente esta imagen comprobante en tu teléfono/PC.</p>
+                    <p>2. Se abrirá el WhatsApp oficial con tus números listos; <strong>adjunta la imagen descargada</strong> para confirmar tu pago y apartarlos.</p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+                    <button onclick="downloadReceiptOnly()" class="px-4 py-3 rounded-2xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Solo Descargar</span>
                     </button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-sm font-bold shadow-md transition active:scale-95">
-                        Guardar y Sincronizar
+                    <button onclick="sendOrderToWhatsApp()" class="flex-1 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-base font-bold shadow-lg flex items-center justify-center gap-2 transition active:scale-95">
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                        <span>Descargar y Enviar a WhatsApp</span>
                     </button>
                 </div>
-            </form>
+            </div>
         </div>
     </div>
 
-    <!-- ================================
+    <!-- Canvas oculto para dibujar el comprobante en alta calidad -->
+    <canvas id="receipt-canvas" width="900" height="1060" class="hidden"></canvas>
+
+    <!-- =====================================================================
+         CONFIGURACIÓN Y LÓGICA DE LA RIFA
+         ===================================================================== -->
+    <script>
+        const RIFA_CONFIG = {
+            // PEGA AQUÍ EL ENLACE CSV PUBLICADO DE TU PESTAÑA "Publico_Web" EN GOOGLE SHEETS:
+            SHEET_CSV_URL: '',
+            WHATSAPP: '584167308890',
+            TICKET_PRICE: 3,
+            AUTO_REFRESH_SECONDS: 45
+        };
+
+        let unavailableSet = new Set();
+        let selectedSet = new Set();
+        let currentCentury = 'ALL';
+        let searchQuery = '';
+        let currentOrderCode = '';
+
+        function formatTicketNumber(val) {
+            const cleaned = String(val).replace(/\D/g, '');
+            if (!cleaned) return null;
+            const num = parseInt(cleaned, 10);
+            if (isNaN(num) || num < 0 || num > 999) return null;
+            return String(num).padStart(3, '0');
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const colors = {
+                success: 'bg-emerald-700 border-emerald-300 text-white',
+                warning: 'bg-orange-600 border-orange-200 text-white',
+                error: 'bg-red-800 border-red-300 text-white',
+                info: 'bg-gray-900 border-amber-400 text-white'
+            };
+            const el = document.createElement('div');
+            el.className = `${colors[type] || colors.info} border px-4 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold text-center transition-all duration-300`;
+            el.textContent = message;
+            container.appendChild(el);
+            setTimeout(() => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(-8px)';
+                setTimeout(() => el.remove(), 300);
+            }, 3000);
+        }
+
+        async function syncWithGoogleSheet() {
+            const csvUrl = (RIFA_CONFIG.SHEET_CSV_URL || '').trim();
+            if (!csvUrl) {
+                updateCounters();
+                return;
+            }
+
+            try {
+                const separator = csvUrl.includes('?') ? '&' : '?';
+                const url = `${csvUrl}${separator}t=${Date.now()}`;
+                const response = await fetch(url);
+                if (!response.ok) throw new Error('Error de red al leer Google Sheets');
+
+                const csvText = await response.text();
+                const lines = csvText.split(/\r?\n/);
+                const newUnavailable = new Set();
+
+                lines.forEach((line, index) => {
+                    if (index === 0) return;
+                    const cols = line.split(',');
+                    if (cols.length < 2) return;
+
+                    const num = formatTicketNumber(cols[0]);
+                    const rawStatus = cols[1].replace(/["']/g, '').trim().toUpperCase();
+
+                    if (num && (rawStatus === 'APARTADO' || rawStatus === 'VENDIDO')) {
+                        newUnavailable.add(num);
+                    }
+                });
+
+                unavailableSet = newUnavailable;
+
+                let removedConflicts = 0;
+                unavailableSet.forEach(num => {
+                    if (selectedSet.has(num)) {
+                        selectedSet.delete(num);
+                        removedConflicts++;
+                    }
+                });
+
+                updateCounters();
+                renderNumbersGrid();
+                updateCheckoutBar();
+
+                if (removedConflicts > 0) {
+                    showToast(`${removedConflicts} número(s) de tu selección acaban de ser apartados.`, 'warning');
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        function createSnowflakes() {
+            const container = document.getElementById('snow-container');
+            const flakes = ['❄', '❅', '•'];
+            for (let i = 0; i < 18; i++) {
+                const span = document.createElement('span');
+                span.className = 'snowflake';
+                span.textContent = flakes[i % flakes.length];
+                span.style.left = `${Math.random() * 100}%`;
+                span.style.fontSize = `${10 + Math.random() * 14}px`;
+                span.style.animationDuration = `${8 + Math.random() * 10}s`;
+                span.style.animationDelay = `${Math.random() * 6}s`;
+                container.appendChild(span);
+            }
+        }
+
+        function renderCenturyTabs() {
+            const container = document.getElementById('century-tabs');
+            const tabs = [
+                { id: 'ALL', label: 'Todos (000-999)' },
+                { id: '0', label: '000-099' },
+                { id: '1', label: '100-199' },
+                { id: '2', label: '200-299' },
+                { id: '3', label: '300-399' },
+                { id: '4', label: '400-499' },
+                { id: '5', label: '500-599' },
+                { id: '6', label: '600-699' },
+                { id: '7', label: '700-799' },
+                { id: '8', label: '800-899' },
+                { id: '9', label: '900-999' }
+            ];
+
+            container.innerHTML = tabs.map(tab => {
+                const active = currentCentury === tab.id;
+                return `
+                    <button 
+                        onclick="selectCentury('${tab.id}')"
+                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+                            active 
+                            ? 'bg-red-800 text-amber-300 shadow-sm' 
+                            : 'bg-white text-gray-700 border border-gray-200 hover:bg-amber-50'
+                        }"
+                    >
+                        ${tab.label}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectCentury(centuryId) {
+            currentCentury = centuryId;
+            renderCenturyTabs();
+            renderNumbersGrid();
+        }
+
+        function renderNumbersGrid() {
+            const grid = document.getElementById('numbers-grid');
+            const noResults = document.getElementById('no-results-box');
+            const fragment = document.createDocumentFragment();
+            let visibleCount = 0;
+
+            for (let i = 0; i < 1000; i++) {
+                const numStr = String(i).padStart(3, '0');
+
+                if (searchQuery) {
+                    if (!numStr.includes(searchQuery)) continue;
+                } else if (currentCentury !== 'ALL') {
+                    if (!numStr.startsWith(currentCentury)) continue;
+                }
+
+                visibleCount++;
+                const isUnavailable = unavailableSet.has(numStr);
+                const isSelected = selectedSet.has(numStr);
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.dataset.num = numStr;
+                btn.onclick = () => handleNumberClick(numStr);
+
+                if (isUnavailable) {
+                    btn.className = 'py-2 rounded-xl bg-orange-500 border-2 border-orange-600 text-white font-extrabold text-xs sm:text-sm shadow-sm cursor-not-allowed opacity-95';
+                    btn.textContent = numStr;
+                    btn.title = `Número ${numStr} apartado / vendido`;
+                } else if (isSelected) {
+                    btn.className = 'py-2 rounded-xl gold-gradient border-2 border-amber-700 text-red-950 font-extrabold text-xs sm:text-sm shadow-md scale-[1.03] transition cursor-pointer';
+                    btn.textContent = numStr;
+                } else {
+                    btn.className = 'py-2 rounded-xl bg-white hover:bg-amber-50 border border-gray-300 hover:border-amber-500 text-gray-800 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer';
+                    btn.textContent = numStr;
+                }
+
+                fragment.appendChild(btn);
+            }
+
+            grid.innerHTML = '';
+            grid.appendChild(fragment);
+            noResults.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function handleNumberClick(numStr) {
+            if (unavailableSet.has(numStr)) {
+                showToast(`El número ${numStr} ya está apartado/vendido. ¡Elige otro!`, 'warning');
+                return;
+            }
+
+            if (selectedSet.has(numStr)) {
+                selectedSet.delete(numStr);
+            } else {
+                selectedSet.add(numStr);
+            }
+
+            renderNumbersGrid();
+            updateCheckoutBar();
+        }
+
+        function pickRandomNumbers(count) {
+            const available = [];
+            for (let i = 0; i < 1000; i++) {
+                const numStr = String(i).padStart(3, '0');
+                if (!unavailableSet.has(numStr) && !selectedSet.has(numStr)) {
+                    available.push(numStr);
+                }
+            }
+
+            if (available.length === 0) {
+                showToast('No quedan más números disponibles.', 'warning');
+                return;
+            }
+
+            const toPick = Math.min(count, available.length);
+            const picked = [];
+            for (let i = 0; i < toPick; i++) {
+                const randIdx = Math.floor(Math.random() * available.length);
+                const chosen = available.splice(randIdx, 1)[0];
+                selectedSet.add(chosen);
+                picked.push(chosen);
+            }
+
+            renderNumbersGrid();
+            updateCheckoutBar();
+            showToast(`¡Suerte! Agregados: ${picked.join(', ')}`, 'success');
+        }
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            searchQuery = e.target.value.replace(/\D/g, '').slice(0, 3);
+            e.target.value = searchQuery;
+            document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
+            renderNumbersGrid();
+        });
+
+        function clearSearch() {
+            searchQuery = '';
+            const input = document.getElementById('search-input');
+            input.value = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderNumbersGrid();
+        }
+
+        function clearClientSelection() {
+            selectedSet.clear();
+            renderNumbersGrid();
+            updateCheckoutBar();
+        }
+
+        function updateCounters() {
+            const availableCount = 1000 - unavailableSet.size;
+            document.getElementById('available-count-badge').textContent = availableCount;
+        }
+
+        function updateCheckoutBar() {
+            const count = selectedSet.size;
+            const total = count * RIFA_CONFIG.TICKET_PRICE;
+            const sorted = Array.from(selectedSet).sort();
+
+            document.getElementById('bar-ticket-count').textContent = count;
+            document.getElementById('bar-total-usd').textContent = `${total}$`;
+
+            const previewEl = document.getElementById('bar-selected-preview');
+            const clearBtn = document.getElementById('bar-clear-btn');
+            const checkoutBtn = document.getElementById('open-checkout-btn');
+
+            if (count === 0) {
+                previewEl.textContent = 'Elige tus números en el tablero (3$ c/u)';
+                clearBtn.classList.add('hidden');
+                checkoutBtn.disabled = true;
+            } else {
+                previewEl.textContent = `Números: ${sorted.join(', ')}`;
+                clearBtn.classList.remove('hidden');
+                checkoutBtn.disabled = false;
+            }
+
+            const promoCounter = document.getElementById('promo-counter');
+            const promoBar = document.getElementById('promo-bar');
+            const promoLabel = document.getElementById('promo-label');
+
+            const pct = Math.min(100, Math.round((count / 11) * 100));
+            promoBar.style.width = `${pct}%`;
+
+            if (count >= 11) {
+                promoCounter.textContent = `${count} tickets ✅`;
+                promoLabel.textContent = '¡BOTELLA BUCHANAN\'S DESBLOQUEADA! 🥃';
+                promoLabel.className = 'text-emerald-300 font-extrabold';
+            } else {
+                promoCounter.textContent = `${count} / 11`;
+                promoLabel.textContent = `Faltan ${11 - count} para el bono Buchanan's`;
+                promoLabel.className = 'text-amber-200';
+            }
+        }
+
+        function openCheckoutModal() {
+            if (selectedSet.size === 0) return;
+            currentOrderCode = 'GP-' + Math.random().toString(36).substring(2, 7).toUpperCase();
+            refreshReceiptPreview();
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function generateReceiptDataURL() {
+            const canvas = document.getElementById('receipt-canvas');
+            const ctx = canvas.getContext('2d');
+            const sorted = Array.from(selectedSet).sort();
+            const totalUsd = sorted.length * RIFA_CONFIG.TICKET_PRICE;
+            const buyerName = document.getElementById('buyer-name').value.trim() || 'Participante';
+            const buyerPhone = document.getElementById('buyer-phone').value.trim();
+            const nowStr = new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' });
+
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#7F0914');
+            grad.addColorStop(1, '#3D0308');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.strokeStyle = '#FBBF24';
+            ctx.lineWidth = 10;
+            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 46px sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('GRAN RIFA NAVIDEÑA', canvas.width / 2, 105);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 32px sans-serif';
+            ctx.fillText('DE GAEL PÉREZ', canvas.width / 2, 150);
+
+            ctx.fillStyle = '#FCA5A5';
+            ctx.font = '22px sans-serif';
+            ctx.fillText('Lotería del Táchira • 10:00 PM | 1er Premio: 1.000$', canvas.width / 2, 192);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.roundRect(54, 225, canvas.width - 108, 690, 26);
+            ctx.fill();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#6B7280';
+            ctx.font = 'bold 20px sans-serif';
+            ctx.fillText(`REF: ${currentOrderCode}`, 88, 275);
+
+            ctx.textAlign = 'right';
+            ctx.fillText(nowStr, canvas.width - 88, 275);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 28px sans-serif';
+            ctx.fillText(`Cliente: ${buyerName}`, 88, 325);
+
+            if (buyerPhone) {
+                ctx.fillStyle = '#4B5563';
+                ctx.font = '22px sans-serif';
+                ctx.fillText(`Teléfono: ${buyerPhone}`, 88, 360);
+            }
+
+            ctx.strokeStyle = '#E5E7EB';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(88, 385);
+            ctx.lineTo(canvas.width - 88, 385);
+            ctx.stroke();
+
+            ctx.fillStyle = '#991B1B';
+            ctx.font = 'bold 26px sans-serif';
+            ctx.fillText(`NÚMEROS SELECCIONADOS (${sorted.length}):`, 88, 430);
+
+            const cols = 6;
+            const chipW = 110;
+            const chipH = 52;
+            const gapX = 14;
+            const gapY = 14;
+            const startX = 88;
+            const startY = 455;
+            const maxVisible = 30;
+
+            sorted.slice(0, maxVisible).forEach((num, idx) => {
+                const r = Math.floor(idx / cols);
+                const c = idx % cols;
+                const x = startX + c * (chipW + gapX);
+                const y = startY + r * (chipH + gapY);
+
+                ctx.fillStyle = '#FEF3C7';
+                ctx.strokeStyle = '#D97706';
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.roundRect(x, y, chipW, chipH, 12);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#78350F';
+                ctx.font = 'bold 26px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(num, x + chipW / 2, y + 35);
+            });
+
+            if (sorted.length > maxVisible) {
+                ctx.textAlign = 'left';
+                ctx.fillStyle = '#6B7280';
+                ctx.font = 'bold 22px sans-serif';
+                ctx.fillText(`... y ${sorted.length - maxVisible} números más en el mensaje.`, startX, startY + 5 * (chipH + gapY) + 25);
+            }
+
+            ctx.fillStyle = '#065F46';
+            ctx.beginPath();
+            ctx.roundRect(88, 795, canvas.width - 176, 92, 18);
+            ctx.fill();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#A7F3D0';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText(`${sorted.length} Ticket(s) x ${RIFA_CONFIG.TICKET_PRICE}$`, 115, 835);
+
+            if (sorted.length >= 11) {
+                ctx.fillStyle = '#FDE68A';
+                ctx.font = 'bold 19px sans-serif';
+                ctx.fillText('🥃 ¡CALIFICA PARA BOTELLA BUCHANAN\'S!', 115, 868);
+            } else {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = '18px sans-serif';
+                ctx.fillText('Comprobante sujeto a validación de pago', 115, 868);
+            }
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 48px sans-serif';
+            ctx.fillText(`TOTAL: ${totalUsd}$`, canvas.width - 115, 858);
+
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 22px sans-serif';
+            ctx.fillText('¡Envía esta captura a nuestro WhatsApp para confirmar tu jugada!', canvas.width / 2, 985);
+
+            return canvas.toDataURL('image/png');
+        }
+
+        function refreshReceiptPreview() {
+            const dataUrl = generateReceiptDataURL();
+            document.getElementById('receipt-preview-img').src = dataUrl;
+        }
+
+        function downloadReceiptOnly() {
+            const dataUrl = generateReceiptDataURL();
+            const link = document.createElement('a');
+            link.href = dataUrl;
+            link.download = `Ticket-Rifa-Gael-${currentOrderCode}.png`;
+            link.click();
+            showToast('Comprobante descargado en tu dispositivo.', 'success');
+        }
+
+        function sendOrderToWhatsApp() {
+            downloadReceiptOnly();
+
+            const sorted = Array.from(selectedSet).sort();
+            const totalUsd = sorted.length * RIFA_CONFIG.TICKET_PRICE;
+            const buyerName = document.getElementById('buyer-name').value.trim();
+
+            let msg = `🎄 *GRAN RIFA NAVIDEÑA DE GAEL PÉREZ* 🎄\n`;
+            msg += `📌 *Ref:* ${currentOrderCode}\n`;
+            if (buyerName) msg += `👤 *Nombre:* ${buyerName}\n`;
+            msg += `🎟️ *Números (${sorted.length}):* ${sorted.join(', ')}\n`;
+            msg += `💵 *Total a pagar:* ${totalUsd}$\n`;
+            if (sorted.length >= 11) {
+                msg += `🥃 *Bono activo:* Más de 10 tickets (Botella de Buchanan's)\n`;
+            }
+            msg += `\n📎 _Adjunto mi captura de comprobante para realizar el pago y apartarlos._`;
+
+            const waUrl = `https://wa.me/${RIFA_CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+            setTimeout(() => {
+                window.open(waUrl, '_blank');
+            }, 350);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            createSnowflakes();
+            renderCenturyTabs();
+            renderNumbersGrid();
+            updateCounters();
+            updateCheckoutBar();
+            lucide.createIcons();
+
+            syncWithGoogleSheet();
+            setInterval(syncWithGoogleSheet, RIFA_CONFIG.AUTO_REFRESH_SECONDS * 1000);
+        });
+    </script>
+</body>
+</html>

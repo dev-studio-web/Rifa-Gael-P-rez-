@@ -1,1 +1,1073 @@
+```html
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gran Rifa Navideña De Gael Pérez | 000 - 999</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts: Fredoka (festivo) e Inter (legibilidad) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #5C060E;
+            background-image: radial-gradient(circle at 50% 0%, #A91422 0%, #5C060E 80%);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        .flyer-shadow {
+            text-shadow: 0 3px 0 #3E0308, 0 6px 14px rgba(0, 0, 0, 0.5);
+        }
+
+        .gold-gradient {
+            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 55%, #D97706 100%);
+        }
+
+        .emerald-gradient {
+            background: linear-gradient(135deg, #10B981 0%, #059669 55%, #064E3B 100%);
+        }
+
+        /* Scrollbar estilizada */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #F3F4F6;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #D97706;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #B45309;
+        }
+
+        /* Copos de nieve sutiles */
+        .snowflake {
+            position: fixed;
+            top: -10px;
+            color: rgba(255, 255, 255, 0.28);
+            user-select: none;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear infinite;
+        }
+        @keyframes fall {
+            0% { transform: translateY(-10vh) rotate(0deg); }
+            100% { transform: translateY(105vh) rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased pb-28">
+
+    <!-- Contenedor ambiental de nieve -->
+    <div id="snow-container" aria-hidden="true"></div>
+
+    <!-- Contenedor de notificaciones flotantes (Toast) -->
+    <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
+
+    <!-- =====================================================================
+         1. BARRA SUPERIOR COMPACTA (Sorteo + Modo Organizador + Config)
+         ===================================================================== -->
+    <header class="sticky top-0 z-30 bg-red-950/90 backdrop-blur-md border-b border-amber-400/25 shadow-lg">
+        <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-100 truncate">
+                <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
+                <span class="truncate"><strong>Lotería del Táchira</strong> • 10:00 PM</span>
+                <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+                    <span id="available-count-badge">1000</span> disponibles
+                </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Botón compacto Modo Organizador -->
+                <button id="org-toggle-btn" onclick="handleOrganizerToggle()" class="inline-flex items-center gap-1.5 text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 font-bold transition active:scale-95">
+                    <i data-lucide="lock" id="org-lock-icon" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span id="org-toggle-label">Modo Organizador</span>
+                </button>
+
+                <!-- Botón Configuración WhatsApp y PIN -->
+                <button onclick="openConfigModal()" class="inline-flex items-center gap-1 text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-full border border-white/20 transition active:scale-95" title="Configurar WhatsApp y PIN">
+                    <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span id="header-wa-text" class="hidden sm:inline font-mono text-amber-200">+58 416-7308890</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Barra de Herramientas del Organizador (Visible al activar Modo Organizador) -->
+        <div id="org-toolbar" class="hidden bg-amber-950 border-t border-amber-400/40 px-3 sm:px-5 py-2.5">
+            <div class="max-w-6xl mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2 text-xs text-amber-100">
+                    <span class="px-2 py-0.5 rounded bg-amber-400 text-red-950 font-extrabold uppercase">Organizador Activo</span>
+                    <span>Toca los números en la tabla para marcar/liberar (<strong id="reserved-count-text" class="text-amber-300">0</strong> apartados).</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5">
+                    <button onclick="copyReservedNumbers()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1 border border-white/20">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-300"></i>
+                        <span>Copiar Lista</span>
+                    </button>
+                    <button onclick="exportReservedJSON()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Exportar JSON</span>
+                    </button>
+                    <button onclick="document.getElementById('import-json-file').click()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-1">
+                        <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                        <span>Importar JSON</span>
+                    </button>
+                    <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importReservedJSON(event)">
+                    <button onclick="exitOrganizerMode()" class="px-2.5 py-1.5 rounded-lg bg-red-900 hover:bg-red-800 text-amber-200 text-xs font-bold border border-red-400/30">
+                        Salir
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. ENCABEZADO COMPACTO CON PREMIOS + TABLA PROTAGONISTA DE 1,000 NÚMEROS
+         ===================================================================== -->
+    <main class="relative z-10 max-w-6xl w-full mx-auto px-3 sm:px-5 pt-4 sm:pt-6 space-y-5">
+
+        <!-- Título y Tarjetas de Premios Compactas para que la Tabla sea visible desde el inicio -->
+        <section class="text-center">
+            <h1 class="font-display text-3xl sm:text-5xl font-bold text-white flyer-shadow leading-tight">
+                Gran Rifa <span class="text-amber-300">Navideña</span> <span class="block sm:inline text-xl sm:text-3xl text-amber-100 font-semibold">De Gael Pérez</span>
+            </h1>
+
+            <!-- Fila rápida de Premios + Valor Ticket -->
+            <div class="mt-3.5 grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                <div class="rounded-2xl bg-red-950/90 border-2 border-amber-400 p-2.5 sm:p-3 shadow-lg">
+                    <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">1er Premio</span>
+                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">1.000$</span>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2.5 sm:p-3 shadow">
+                    <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200">2do Premio</span>
+                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">250$</span>
+                </div>
+                <div class="rounded-2xl bg-white/10 backdrop-blur-sm border border-amber-300/30 p-2.5 sm:p-3 shadow">
+                    <span class="block text-[10px] sm:text-xs font-bold uppercase tracking-wider text-amber-200">3er Premio</span>
+                    <span class="font-display text-2xl sm:text-3xl font-bold text-white">150$</span>
+                </div>
+                <div class="rounded-2xl emerald-gradient border-2 border-amber-300/80 p-2.5 sm:p-3 shadow-lg flex flex-col justify-center">
+                    <span class="block text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-emerald-100">Valor Ticket</span>
+                    <span class="font-display text-2xl sm:text-3xl font-bold text-amber-300">3$ <span class="text-xs font-sans font-normal text-white">c/u</span></span>
+                </div>
+            </div>
+
+            <!-- Bono Buchanan's con Barra de Progreso Dinámica -->
+            <div class="mt-3 rounded-2xl bg-red-950/90 border border-amber-400/50 px-3.5 py-2.5 sm:px-5 sm:py-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-lg">
+                <div class="flex items-center gap-2.5 text-left">
+                    <div class="w-9 h-9 rounded-xl gold-gradient text-red-950 flex items-center justify-center shrink-0 shadow">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-white leading-snug">
+                        El comprador con <span class="text-amber-300 font-extrabold underline">más de 10 tickets</span> se lleva una <span class="text-amber-300 font-extrabold">botella de Buchanan's</span> el día del sorteo.
+                    </p>
+                </div>
+                <div class="w-full sm:w-56 shrink-0 bg-black/40 rounded-xl px-3 py-1.5 border border-white/10">
+                    <div class="flex justify-between text-[11px] font-bold mb-1">
+                        <span id="promo-label" class="text-amber-200">Meta: 11+ tickets</span>
+                        <span id="promo-counter" class="text-white">0 / 11</span>
+                    </div>
+                    <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
+                        <div id="promo-bar" class="h-full gold-gradient transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================================
+             3. TABLA / CUADRÍCULA PROTAGONISTA DE LOS 1,000 NÚMEROS (000 - 999)
+             ===================================================================== -->
+        <section id="board-section" class="bg-white text-gray-900 rounded-3xl shadow-2xl border-2 border-amber-400 overflow-hidden">
+            
+            <!-- Controles superiores de la tabla -->
+            <div class="bg-gray-50 border-b border-gray-200 p-3.5 sm:p-5 space-y-3">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-red-900 flex items-center gap-2">
+                            <i data-lucide="grid-3x3" class="w-6 h-6 text-red-600"></i>
+                            Tablero Oficial (000 al 999)
+                        </h2>
+                        <p class="text-xs text-gray-500">
+                            Selecciona tus números favoritos. ¡Prueba tu suerte!
+                        </p>
+                    </div>
+
+                    <!-- Leyenda de los 3 estados -->
+                    <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
+                        <span class="inline-flex items-center gap-1.5 text-gray-700">
+                            <span class="w-4 h-4 rounded bg-white border-2 border-gray-300"></span>
+                            Disponible
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-amber-800">
+                            <span class="w-4 h-4 rounded gold-gradient border border-amber-600"></span>
+                            Seleccionado
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 text-red-700">
+                            <span class="w-4 h-4 rounded bg-red-100 border border-red-400 flex items-center justify-center text-[10px] text-red-600 font-extrabold">✕</span>
+                            Apartado/Vendido
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Buscador + Botones de Azar (+1, +3, +5, +11) -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                    <div class="sm:col-span-5 relative">
+                        <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                        <input 
+                            type="text" 
+                            id="search-input" 
+                            maxlength="3" 
+                            inputmode="numeric"
+                            placeholder="Buscar número (ej: 007, 777)..."
+                            class="w-full pl-9 pr-8 py-2.5 text-sm bg-white border border-gray-300 rounded-xl font-bold text-gray-800 focus:outline-none focus:ring-2 focus:ring-red-600"
+                        >
+                        <button id="clear-search-btn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+
+                    <div class="sm:col-span-7 flex items-center gap-1.5 bg-amber-50 border border-amber-300 rounded-xl p-1.5">
+                        <span class="text-xs font-extrabold text-amber-950 pl-2 flex items-center gap-1 shrink-0">
+                            <i data-lucide="dices" class="w-4 h-4 text-amber-600"></i>
+                            Azar:
+                        </span>
+                        <div class="grid grid-cols-4 gap-1.5 w-full">
+                            <button onclick="pickRandomNumbers(1)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+1</button>
+                            <button onclick="pickRandomNumbers(3)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+3</button>
+                            <button onclick="pickRandomNumbers(5)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+5</button>
+                            <button onclick="pickRandomNumbers(11)" class="py-1.5 bg-gradient-to-r from-amber-500 to-red-600 text-white rounded-lg text-xs font-extrabold shadow-sm hover:opacity-95 transition active:scale-95" title="11 tickets para ganar botella de Buchanan's">+11 🥃</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pestañas por Centenas -->
+                <div id="century-tabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 custom-scrollbar"></div>
+            </div>
+
+            <!-- Cuadrícula de los 1,000 Números -->
+            <div class="p-3 sm:p-5 bg-white">
+                <div id="numbers-grid" class="grid grid-cols-5 sm:grid-cols-10 md:grid-cols-10 lg:grid-cols-12 gap-1.5 sm:gap-2 max-h-[540px] overflow-y-auto pr-1 custom-scrollbar">
+                    <!-- Renderizado dinámico de los 1,000 botones -->
+                </div>
+
+                <div id="no-results-box" class="hidden py-10 text-center">
+                    <p class="text-sm font-semibold text-gray-500">No se encontró ningún número con esa búsqueda.</p>
+                    <button onclick="clearSearch()" class="mt-2 text-xs font-extrabold text-red-700 hover:underline">Mostrar todos los números</button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         4. BARRA FLOTANTE INFERIOR (Total en $ + Botón Reservar y Enviar)
+         ===================================================================== -->
+    <div id="floating-checkout-bar" class="fixed bottom-0 inset-x-0 z-30 bg-red-950/95 backdrop-blur-md border-t-2 border-amber-400 px-4 py-3 shadow-2xl transition-transform duration-300">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="bg-amber-400 text-red-950 px-3 py-1.5 rounded-xl text-center shrink-0">
+                    <span id="bar-ticket-count" class="block font-display text-lg sm:text-xl font-bold leading-none">0</span>
+                    <span class="text-[10px] font-extrabold uppercase">Tickets</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-xs text-amber-200 font-semibold">Total:</span>
+                        <span id="bar-total-usd" class="font-display text-2xl sm:text-3xl font-bold text-amber-300 leading-none">0$</span>
+                    </div>
+                    <p id="bar-selected-preview" class="text-[11px] sm:text-xs text-gray-300 truncate mt-0.5">
+                        Elige tus números en el tablero (3$ c/u)
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="bar-clear-btn" onclick="clearClientSelection()" class="hidden px-3 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-red-200 text-xs font-bold border border-white/15 transition">
+                    Limpiar
+                </button>
+                <button id="open-checkout-btn" onclick="openCheckoutModal()" disabled class="px-4 sm:px-6 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-gray-600 disabled:text-gray-300 disabled:cursor-not-allowed text-white font-display text-sm sm:text-base font-bold shadow-lg flex items-center gap-2 transition active:scale-95">
+                    <i data-lucide="ticket" class="w-5 h-5"></i>
+                    <span>Reservar Ahora</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         5. MODAL DE CHECKOUT + COMPROBANTE VISUAL PNG + ENVÍO A WHATSAPP
+         ===================================================================== -->
+    <div id="checkout-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+        <div class="bg-white text-gray-900 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border-2 border-amber-400 my-auto">
+            
+            <div class="bg-red-900 text-white p-4 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="receipt" class="w-5 h-5 text-amber-300"></i>
+                    <h3 class="font-display text-lg font-bold">Comprobante de Reserva</h3>
+                </div>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full hover:bg-white/20 transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <!-- Campo Nombre del Comprador -->
+                <div>
+                    <label for="buyer-name-input" class="block text-xs font-extrabold text-gray-700 uppercase tracking-wider mb-1">
+                        Tu Nombre y Apellido *
+                    </label>
+                    <input 
+                        type="text" 
+                        id="buyer-name-input" 
+                        placeholder="Ej: Carlos Mendoza"
+                        oninput="renderReceiptCanvas()"
+                        class="w-full px-3.5 py-2.5 bg-gray-50 border border-gray-300 rounded-xl text-sm font-bold text-gray-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-600"
+                    >
+                </div>
+
+                <!-- Vista Previa del Comprobante Generado en HTML5 Canvas -->
+                <div class="rounded-2xl bg-gray-100 p-2.5 border border-gray-300 flex flex-col items-center">
+                    <span class="text-[11px] font-bold text-gray-500 uppercase mb-1.5">Vista previa de tu captura comprobante</span>
+                    <canvas id="receipt-canvas" class="w-full max-w-[340px] h-auto rounded-xl shadow-md border border-amber-300 bg-[#FFFDF7]"></canvas>
+                </div>
+
+                <!-- Botón Principal: Descargar PNG y Abrir WhatsApp -->
+                <button onclick="confirmAndSendWhatsApp()" class="w-full py-3.5 px-4 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-base sm:text-lg font-bold shadow-lg flex items-center justify-center gap-2 transition active:scale-[0.98]">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Descargar Comprobante e Ir a WhatsApp</span>
+                </button>
+
+                <p class="text-[11px] text-center text-gray-500 leading-snug">
+                    Se descargará la imagen PNG automáticamente y se abrirá el WhatsApp de <strong>Gael Pérez</strong> con tus números listos para enviar.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         6. MODAL PIN MODO ORGANIZADOR
+         ===================================================================== -->
+    <div id="pin-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-gray-900 rounded-3xl max-w-xs w-full overflow-hidden shadow-2xl border-2 border-amber-400">
+            <div class="bg-red-900 text-white p-4 flex items-center justify-between">
+                <h3 class="font-display text-base font-bold flex items-center gap-2">
+                    <i data-lucide="key-round" class="w-4 h-4 text-amber-300"></i>
+                    Acceso Organizador
+                </h3>
+                <button onclick="closePinModal()" class="p-1 rounded-full hover:bg-white/20">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-3">
+                <p class="text-xs text-gray-600">Ingresa tu PIN para marcar o liberar números apartados/vendidos (PIN por defecto: <strong>1234</strong>).</p>
+                <input 
+                    type="password" 
+                    id="pin-input" 
+                    maxlength="8" 
+                    inputmode="numeric"
+                    placeholder="••••"
+                    onkeydown="if(event.key==='Enter') verifyPin()"
+                    class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl font-mono text-center text-lg font-bold tracking-widest focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+                <button onclick="verifyPin()" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-red-950 font-display font-bold text-sm shadow">
+                    Activar Modo Organizador
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         7. MODAL CONFIGURACIÓN DE WHATSAPP Y PIN
+         ===================================================================== -->
+    <div id="config-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white text-gray-900 rounded-3xl max-w-sm w-full overflow-hidden shadow-2xl border-2 border-amber-400">
+            <div class="bg-red-900 text-white p-4 flex items-center justify-between">
+                <h3 class="font-display text-base font-bold flex items-center gap-2">
+                    <i data-lucide="settings" class="w-4 h-4 text-amber-300"></i>
+                    Configuración de la Rifa
+                </h3>
+                <button onclick="closeConfigModal()" class="p-1 rounded-full hover:bg-white/20">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="p-5 space-y-4">
+                <div>
+                    <label for="cfg-wa-input" class="block text-xs font-extrabold text-gray-700 uppercase mb-1">
+                        WhatsApp del Organizador (con código país)
+                    </label>
+                    <input type="tel" id="cfg-wa-input" placeholder="584120000000" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                <div>
+                    <label for="cfg-pin-input" class="block text-xs font-extrabold text-gray-700 uppercase mb-1">
+                        PIN del Modo Organizador
+                    </label>
+                    <input type="password" id="cfg-pin-input" maxlength="8" inputmode="numeric" placeholder="1234" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-xl font-mono text-sm font-bold focus:outline-none focus:ring-2 focus:ring-red-600">
+                </div>
+                <div class="flex justify-end gap-2">
+                    <button onclick="closeConfigModal()" class="px-4 py-2 text-xs font-bold text-gray-600 hover:bg-gray-100 rounded-xl">Cancelar</button>
+                    <button onclick="saveConfig()" class="px-4 py-2 text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl shadow">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT COMPLETA
+         ===================================================================== -->
+    <script>
+        const TICKET_PRICE = 3;
+        const BONUS_MIN_TICKETS = 11; // Más de 10 tickets
+        const TOTAL_NUMBERS = 1000;   // 000 al 999
+
+        const LS_RESERVED = 'gael_rifa_reserved_v1';
+        const LS_WA = 'gael_rifa_wa_v1';
+        const LS_PIN = 'gael_rifa_pin_v1';
+
+        let selectedNumbers = new Set();
+        let reservedNumbers = new Set(loadReservedFromStorage());
+        let isOrganizerMode = false;
+        let currentCentury = 'all';
+        let searchQuery = '';
+        let currentRefCode = '';
+
+        let organizerWA = localStorage.getItem(LS_WA) || '584120000000';
+        let organizerPIN = localStorage.getItem(LS_PIN) || '1234';
+
+        function loadReservedFromStorage() {
+            try {
+                const raw = localStorage.getItem(LS_RESERVED);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed)
+                    ? parsed.map(n => String(n).padStart(3, '0')).filter(n => /^\d{3}$/.test(n))
+                    : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveReservedToStorage() {
+            try {
+                localStorage.setItem(LS_RESERVED, JSON.stringify(Array.from(reservedNumbers).sort()));
+            } catch (e) {
+                showToast('No se pudo guardar localmente.', 'warning');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            initSnow();
+            updateHeaderDisplay();
+            renderCenturyTabs();
+            renderNumbersGrid();
+            updateSummaryUI();
+
+            const searchInput = document.getElementById('search-input');
+            searchInput.addEventListener('input', (e) => {
+                const clean = e.target.value.replace(/\D/g, '');
+                e.target.value = clean;
+                searchQuery = clean;
+                document.getElementById('clear-search-btn').classList.toggle('hidden', clean.length === 0);
+                renderNumbersGrid();
+            });
+        });
+
+        function initSnow() {
+            const container = document.getElementById('snow-container');
+            const totalFlakes = window.innerWidth < 640 ? 16 : 28;
+            for (let i = 0; i < totalFlakes; i++) {
+                const el = document.createElement('div');
+                el.className = 'snowflake';
+                el.textContent = i % 2 === 0 ? '❄' : '•';
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.fontSize = `${Math.random() * 11 + 8}px`;
+                el.style.animationDuration = `${Math.random() * 8 + 7}s`;
+                el.style.animationDelay = `${Math.random() * 4}s`;
+                container.appendChild(el);
+            }
+        }
+
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-800 border-emerald-400 text-white',
+                warning: 'bg-amber-600 border-amber-200 text-white',
+                info: 'bg-gray-900 border-amber-400/50 text-white'
+            };
+            toast.className = `${colors[type] || colors.info} border px-4 py-2.5 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-2 pointer-events-auto`;
+            toast.innerHTML = `<span>${msg}</span><button onclick="this.parentElement.remove()" class="opacity-75 hover:opacity-100">✕</button>`;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3400);
+        }
+
+        function formatNum(n) {
+            return String(n).padStart(3, '0');
+        }
+
+        // Pestañas por centenas
+        function renderCenturyTabs() {
+            const container = document.getElementById('century-tabs');
+            const tabs = [
+                { id: 'all', label: 'Todos (000-999)' },
+                { id: '0', label: '000-099' },
+                { id: '1', label: '100-199' },
+                { id: '2', label: '200-299' },
+                { id: '3', label: '300-399' },
+                { id: '4', label: '400-499' },
+                { id: '5', label: '500-599' },
+                { id: '6', label: '600-699' },
+                { id: '7', label: '700-799' },
+                { id: '8', label: '800-899' },
+                { id: '9', label: '900-999' }
+            ];
+            container.innerHTML = tabs.map(t => `
+                <button onclick="setCentury('${t.id}')" class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
+                    currentCentury === t.id
+                        ? 'bg-red-800 text-white shadow'
+                        : 'bg-gray-200/80 hover:bg-gray-300 text-gray-700'
+                }">${t.label}</button>
+            `).join('');
+        }
+
+        function setCentury(id) {
+            currentCentury = id;
+            renderCenturyTabs();
+            renderNumbersGrid();
+        }
+
+        function clearSearch() {
+            document.getElementById('search-input').value = '';
+            searchQuery = '';
+            document.getElementById('clear-search-btn').classList.add('hidden');
+            renderNumbersGrid();
+        }
+
+        // Renderizado de los 1,000 números con 3 estados claros
+        function renderNumbersGrid() {
+            const grid = document.getElementById('numbers-grid');
+            const noResults = document.getElementById('no-results-box');
+            const frag = document.createDocumentFragment();
+            let countVisible = 0;
+
+            for (let i = 0; i < TOTAL_NUMBERS; i++) {
+                const numStr = formatNum(i);
+                if (currentCentury !== 'all' && numStr[0] !== currentCentury) continue;
+                if (searchQuery && !numStr.includes(searchQuery)) continue;
+
+                countVisible++;
+                const isReserved = reservedNumbers.has(numStr);
+                const isSelected = selectedNumbers.has(numStr) && !isReserved;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.onclick = () => onCellClick(numStr);
+
+                if (isReserved) {
+                    // Estado 3: Apartado / Vendido (Rojo tachado bloqueado)
+                    btn.disabled = !isOrganizerMode;
+                    btn.innerHTML = `<span class="line-through">${numStr}</span>`;
+                    btn.title = isOrganizerMode
+                        ? `Apartado (${numStr}) — Toca para liberar`
+                        : `Número ${numStr} apartado o vendido`;
+                    btn.className = isOrganizerMode
+                        ? 'py-2 rounded-xl font-mono text-sm font-extrabold bg-red-600 hover:bg-red-500 text-white border-2 border-red-800 shadow-sm transition active:scale-95'
+                        : 'py-2 rounded-xl font-mono text-sm font-bold bg-red-100 text-red-500 border border-red-300 cursor-not-allowed opacity-85 select-none';
+                } else if (isSelected) {
+                    // Estado 2: Seleccionado por el cliente (Dorado)
+                    btn.textContent = numStr;
+                    btn.title = `Seleccionado (${numStr}) — Toca para quitar`;
+                    btn.className = 'py-2 rounded-xl font-mono text-sm font-extrabold gold-gradient text-red-950 border-2 border-amber-600 shadow-md scale-[1.03] transition select-none';
+                } else {
+                    // Estado 1: Disponible (Blanco)
+                    btn.textContent = numStr;
+                    btn.title = isOrganizerMode
+                        ? `Disponible (${numStr}) — Toca para marcar como Apartado`
+                        : `Disponible (${numStr}) — Toca para elegir`;
+                    btn.className = isOrganizerMode
+                        ? 'py-2 rounded-xl font-mono text-sm font-bold bg-white hover:bg-red-50 text-gray-800 border border-amber-400 transition active:scale-95'
+                        : 'py-2 rounded-xl font-mono text-sm font-bold bg-white hover:bg-amber-50 text-gray-800 border border-gray-300 hover:border-amber-500 transition active:scale-95';
+                }
+
+                frag.appendChild(btn);
+            }
+
+            grid.innerHTML = '';
+            grid.appendChild(frag);
+            grid.classList.toggle('hidden', countVisible === 0);
+            noResults.classList.toggle('hidden', countVisible > 0);
+        }
+
+        function onCellClick(numStr) {
+            if (isOrganizerMode) {
+                if (reservedNumbers.has(numStr)) {
+                    reservedNumbers.delete(numStr);
+                    showToast(`Número ${numStr} liberado (Disponible).`, 'info');
+                } else {
+                    reservedNumbers.add(numStr);
+                    selectedNumbers.delete(numStr);
+                    showToast(`Número ${numStr} marcado como Apartado/Vendido.`, 'success');
+                }
+                saveReservedToStorage();
+                updateOrganizerBar();
+                renderNumbersGrid();
+                updateSummaryUI();
+            } else {
+                if (reservedNumbers.has(numStr)) return;
+                if (selectedNumbers.has(numStr)) {
+                    selectedNumbers.delete(numStr);
+                } else {
+                    selectedNumbers.add(numStr);
+                }
+                renderNumbersGrid();
+                updateSummaryUI();
+            }
+        }
+
+        // Botones de azar (+1, +3, +5, +11)
+        function pickRandomNumbers(qty) {
+            const pool = [];
+            for (let i = 0; i < TOTAL_NUMBERS; i++) {
+                const s = formatNum(i);
+                if (!reservedNumbers.has(s) && !selectedNumbers.has(s)) {
+                    pool.push(s);
+                }
+            }
+            if (pool.length === 0) {
+                showToast('No quedan números disponibles.', 'warning');
+                return;
+            }
+            const take = Math.min(qty, pool.length);
+            const chosen = [];
+            for (let i = 0; i < take; i++) {
+                const idx = Math.floor(Math.random() * pool.length);
+                const val = pool.splice(idx, 1)[0];
+                selectedNumbers.add(val);
+                chosen.push(val);
+            }
+            renderNumbersGrid();
+            updateSummaryUI();
+            if (qty === 11 && selectedNumbers.size >= BONUS_MIN_TICKETS) {
+                showToast(`🥃 ¡Jugada de 11 tickets lista! Participas por la botella de Buchanan's.`, 'success');
+            } else {
+                showToast(`🍀 Números al azar agregados: ${chosen.join(', ')}`, 'success');
+            }
+        }
+
+        function clearClientSelection() {
+            selectedNumbers.clear();
+            renderNumbersGrid();
+            updateSummaryUI();
+        }
+
+        function updateSummaryUI() {
+            const avail = TOTAL_NUMBERS - reservedNumbers.size;
+            document.getElementById('available-count-badge').textContent = avail;
+
+            const count = selectedNumbers.size;
+            const total = count * TICKET_PRICE;
+            const sorted = Array.from(selectedNumbers).sort();
+
+            document.getElementById('bar-ticket-count').textContent = count;
+            document.getElementById('bar-total-usd').textContent = `${total}$`;
+            document.getElementById('open-checkout-btn').disabled = count === 0;
+            document.getElementById('bar-clear-btn').classList.toggle('hidden', count === 0);
+
+            const previewEl = document.getElementById('bar-selected-preview');
+            if (count === 0) {
+                previewEl.textContent = 'Elige tus números en el tablero (3$ c/u)';
+            } else {
+                previewEl.textContent = `Números: ${sorted.join(', ')}`;
+            }
+
+            // Barra de progreso bono Buchanan's (11 o más tickets)
+            const pct = Math.min(100, Math.round((count / BONUS_MIN_TICKETS) * 100));
+            const left = Math.max(0, BONUS_MIN_TICKETS - count);
+            document.getElementById('promo-bar').style.width = `${pct}%`;
+            document.getElementById('promo-counter').textContent = `${count} / ${BONUS_MIN_TICKETS}`;
+            document.getElementById('promo-label').textContent = count >= BONUS_MIN_TICKETS
+                ? "🥃 ¡Bono Buchanan's desbloqueado!"
+                : `Faltan ${left} para botella Buchanan's`;
+        }
+
+        // =====================================================================
+        // MODO ORGANIZADOR (PIN, EXPORTAR/IMPORTAR JSON, COPIAR LISTA)
+        // =====================================================================
+        function handleOrganizerToggle() {
+            if (isOrganizerMode) {
+                exitOrganizerMode();
+                return;
+            }
+            document.getElementById('pin-input').value = '';
+            document.getElementById('pin-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('pin-input').focus(), 50);
+        }
+
+        function closePinModal() {
+            document.getElementById('pin-modal').classList.add('hidden');
+        }
+
+        function verifyPin() {
+            const val = document.getElementById('pin-input').value.trim();
+            if (val === organizerPIN) {
+                isOrganizerMode = true;
+                closePinModal();
+                updateOrganizerBar();
+                renderNumbersGrid();
+                showToast('Modo Organizador activado.', 'success');
+            } else {
+                showToast('PIN incorrecto.', 'warning');
+            }
+        }
+
+        function exitOrganizerMode() {
+            isOrganizerMode = false;
+            updateOrganizerBar();
+            renderNumbersGrid();
+            showToast('Modo Organizador desactivado.', 'info');
+        }
+
+        function updateOrganizerBar() {
+            const toolbar = document.getElementById('org-toolbar');
+            const btn = document.getElementById('org-toggle-btn');
+            const label = document.getElementById('org-toggle-label');
+            const icon = document.getElementById('org-lock-icon');
+            document.getElementById('reserved-count-text').textContent = reservedNumbers.size;
+
+            if (isOrganizerMode) {
+                toolbar.classList.remove('hidden');
+                btn.className = 'inline-flex items-center gap-1.5 text-xs bg-amber-400 text-red-950 px-3 py-1.5 rounded-full font-extrabold shadow transition';
+                label.textContent = 'Organizador ON';
+                icon.setAttribute('data-lucide', 'unlock');
+            } else {
+                toolbar.classList.add('hidden');
+                btn.className = 'inline-flex items-center gap-1.5 text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 font-bold transition';
+                label.textContent = 'Modo Organizador';
+                icon.setAttribute('data-lucide', 'lock');
+            }
+            lucide.createIcons();
+        }
+
+        function copyReservedNumbers() {
+            const list = Array.from(reservedNumbers).sort();
+            const text = list.length > 0
+                ? `Números apartados/vendidos (${list.length}): ${list.join(', ')}`
+                : 'No hay números apartados todavía.';
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Lista de apartados copiada al portapapeles.', 'success');
+            } catch (e) {
+                showToast('No se pudo copiar la lista.', 'warning');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function exportReservedJSON() {
+            const data = {
+                rifa: 'Gran Rifa Navideña De Gael Pérez',
+                fechaActualizacion: new Date().toISOString(),
+                totalApartados: reservedNumbers.size,
+                apartados: Array.from(reservedNumbers).sort()
+            };
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'apartados-rifa-gael.json';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Archivo JSON exportado.', 'success');
+        }
+
+        function importReservedJSON(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    const arr = Array.isArray(parsed) ? parsed : (parsed.apartados || parsed.reservedNumbers);
+                    if (!Array.isArray(arr)) {
+                        showToast('Formato JSON inválido.', 'warning');
+                        return;
+                    }
+                    const valid = arr.map(n => String(n).trim().padStart(3, '0')).filter(n => /^\d{3}$/.test(n));
+                    reservedNumbers = new Set(valid);
+                    for (const r of reservedNumbers) selectedNumbers.delete(r);
+                    saveReservedToStorage();
+                    updateOrganizerBar();
+                    renderNumbersGrid();
+                    updateSummaryUI();
+                    showToast(`Se importaron ${reservedNumbers.size} números apartados.`, 'success');
+                } catch (err) {
+                    showToast('Error al leer el archivo JSON.', 'warning');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Configuración WhatsApp y PIN
+        function openConfigModal() {
+            document.getElementById('cfg-wa-input').value = organizerWA;
+            document.getElementById('cfg-pin-input').value = organizerPIN;
+            document.getElementById('config-modal').classList.remove('hidden');
+        }
+
+        function closeConfigModal() {
+            document.getElementById('config-modal').classList.add('hidden');
+        }
+
+        function saveConfig() {
+            const wa = document.getElementById('cfg-wa-input').value.replace(/\D/g, '');
+            const pin = document.getElementById('cfg-pin-input').value.trim();
+            if (wa.length < 10) {
+                showToast('Ingresa un número WhatsApp válido con código de país.', 'warning');
+                return;
+            }
+            if (pin.length < 4) {
+                showToast('El PIN debe tener mínimo 4 dígitos.', 'warning');
+                return;
+            }
+            organizerWA = wa;
+            organizerPIN = pin;
+            localStorage.setItem(LS_WA, organizerWA);
+            localStorage.setItem(LS_PIN, organizerPIN);
+            updateHeaderDisplay();
+            closeConfigModal();
+            showToast('Configuración guardada.', 'success');
+        }
+
+        function updateHeaderDisplay() {
+            const el = document.getElementById('header-wa-text');
+            if (organizerWA.startsWith('58') && organizerWA.length === 12) {
+                el.textContent = `+58 ${organizerWA.slice(2, 5)}-${organizerWA.slice(5)}`;
+            } else {
+                el.textContent = `+${organizerWA}`;
+            }
+        }
+
+        // =====================================================================
+        // CHECKOUT + COMPROBANTE PNG EN HTML5 CANVAS + WHATSAPP
+        // =====================================================================
+        function openCheckoutModal() {
+            if (selectedNumbers.size === 0) return;
+            currentRefCode = 'GP-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('checkout-modal').classList.remove('hidden');
+            renderReceiptCanvas();
+            setTimeout(() => document.getElementById('buyer-name-input').focus(), 60);
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function renderReceiptCanvas() {
+            const canvas = document.getElementById('receipt-canvas');
+            const ctx = canvas.getContext('2d');
+
+            const sorted = Array.from(selectedNumbers).sort();
+            const count = sorted.length;
+            const total = count * TICKET_PRICE;
+            const buyer = document.getElementById('buyer-name-input').value.trim() || 'Cliente Web';
+            const hasBonus = count >= BONUS_MIN_TICKETS;
+
+            // Calcular altura dinámica según cantidad de números (6 por fila)
+            const cols = 6;
+            const rows = Math.max(1, Math.ceil(count / cols));
+            const width = 640;
+            const height = 430 + (rows * 44) + (hasBonus ? 52 : 0);
+
+            canvas.width = width;
+            canvas.height = height;
+
+            // Fondo crema tipo ticket oficial
+            ctx.fillStyle = '#FFFDF7';
+            ctx.fillRect(0, 0, width, height);
+
+            // Cabecera rojo profundo navideño
+            ctx.fillStyle = '#7F0914';
+            ctx.fillRect(0, 0, width, 128);
+
+            // Franja dorada inferior de cabecera
+            ctx.fillStyle = '#F59E0B';
+            ctx.fillRect(0, 122, width, 6);
+
+            ctx.fillStyle = '#FDE68A';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('COMPROBANTE DE RESERVA OFICIAL', width / 2, 36);
+
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = 'bold 30px Fredoka, Inter, sans-serif';
+            ctx.fillText('GRAN RIFA NAVIDEÑA', width / 2, 74);
+
+            ctx.fillStyle = '#FCD34D';
+            ctx.font = 'bold 18px Inter, sans-serif';
+            ctx.fillText('De Gael Pérez • Lotería del Táchira 10:00 PM', width / 2, 104);
+
+            // Datos de referencia y comprador
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#4B5563';
+            ctx.font = 'bold 15px Inter, sans-serif';
+            ctx.fillText(`REFERENCIA: #${currentRefCode}`, 32, 162);
+
+            ctx.textAlign = 'right';
+            const nowStr = new Date().toLocaleDateString('es-VE') + ' ' + new Date().toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' });
+            ctx.fillText(nowStr, width - 32, 162);
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#111827';
+            ctx.font = 'bold 20px Inter, sans-serif';
+            ctx.fillText(`Comprador: ${buyer}`, 32, 198);
+
+            ctx.fillStyle = '#065F46';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText(`Tickets seleccionados (${count}):`, 32, 232);
+
+            // Cuadrícula de números elegidos dentro del comprobante
+            let startY = 248;
+            const cellW = 90;
+            const cellH = 36;
+            const gap = 8;
+
+            sorted.forEach((num, idx) => {
+                const r = Math.floor(idx / cols);
+                const c = idx % cols;
+                const x = 32 + c * (cellW + gap);
+                const y = startY + r * (cellH + gap);
+
+                ctx.fillStyle = '#FEF3C7';
+                ctx.strokeStyle = '#D97706';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(x, y, cellW, cellH, 8);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#7F0914';
+                ctx.font = 'bold 18px monospace';
+                ctx.textAlign = 'center';
+                ctx.fillText(num, x + cellW / 2, y + 24);
+            });
+
+            let currentY = startY + rows * (cellH + gap) + 16;
+
+            // Banner de Bono Buchanan's si aplica (11 o más tickets)
+            if (hasBonus) {
+                ctx.fillStyle = '#ECFDF5';
+                ctx.strokeStyle = '#10B981';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.roundRect(32, currentY, width - 64, 40, 10);
+                ctx.fill();
+                ctx.stroke();
+
+                ctx.fillStyle = '#065F46';
+                ctx.font = 'bold 15px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText("🥃 INCLUYE BONO: BOTELLA DE BUCHANAN'S (+10 TICKETS)", width / 2, currentY + 25);
+                currentY += 54;
+            }
+
+            // Caja Total a Pagar
+            ctx.fillStyle = '#111827';
+            ctx.beginPath();
+            ctx.roundRect(32, currentY, width - 64, 68, 14);
+            ctx.fill();
+
+            ctx.textAlign = 'left';
+            ctx.fillStyle = '#D1D5DB';
+            ctx.font = 'bold 16px Inter, sans-serif';
+            ctx.fillText(`TOTAL A PAGAR (${count} × 3$):`, 52, currentY + 40);
+
+            ctx.textAlign = 'right';
+            ctx.fillStyle = '#FBBF24';
+            ctx.font = 'bold 34px Fredoka, Inter, sans-serif';
+            ctx.fillText(`${total}$`, width - 52, currentY + 45);
+
+            // Pie del ticket
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#6B7280';
+            ctx.font = '13px Inter, sans-serif';
+            ctx.fillText('Envía esta captura al WhatsApp de Gael Pérez para confirmar tu pago.', width / 2, height - 18);
+        }
+
+        function confirmAndSendWhatsApp() {
+            const buyerName = document.getElementById('buyer-name-input').value.trim();
+            if (!buyerName) {
+                showToast('Por favor escribe tu nombre y apellido antes de continuar.', 'warning');
+                document.getElementById('buyer-name-input').focus();
+                return;
+            }
+
+            renderReceiptCanvas();
+            const canvas = document.getElementById('receipt-canvas');
+            const pngUrl = canvas.toDataURL('image/png');
+
+            // 1. Descarga automática del comprobante PNG
+            const link = document.createElement('a');
+            link.href = pngUrl;
+            link.download = `Comprobante-Rifa-Gael-${currentRefCode}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            // 2. Construir mensaje estructurado para WhatsApp
+            const sorted = Array.from(selectedNumbers).sort();
+            const count = sorted.length;
+            const total = count * TICKET_PRICE;
+
+            let msg = `🎄 *GRAN RIFA NAVIDEÑA DE GAEL PÉREZ* 🎄\n`;
+            msg += `📋 *Ref:* #${currentRefCode}\n`;
+            msg += `👤 *Comprador:* ${buyerName}\n`;
+            msg += `🎟️ *Tickets:* ${count} (${total}$)\n`;
+            msg += `🔢 *Números:* ${sorted.join(', ')}\n`;
+            if (count >= BONUS_MIN_TICKETS) {
+                msg += `🥃 *Bono:* ¡Califica para botella de Buchanan's (+10 tickets)!\n`;
+            }
+            msg += `\n📸 _Adjunto mi comprobante descargado para concretar el pago._`;
+
+            const waLink = `https://wa.me/${organizerWA}?text=${encodeURIComponent(msg)}`;
+            showToast('Comprobante descargado. Abriendo WhatsApp...', 'success');
+
+            setTimeout(() => {
+                window.open(waLink, '_blank');
+            }, 400);
+        }
+    </script>
+</body>
+</html>
+```

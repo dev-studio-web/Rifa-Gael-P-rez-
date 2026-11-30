@@ -11,7 +11,7 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     
-    <!-- Google Fonts: Fredoka (festivo) e Inter (legibilidad) -->
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -89,85 +89,33 @@
     <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
 
     <!-- =====================================================================
-         1. BARRA SUPERIOR COMPACTA (Sorteo + Acceso Dueño + Config)
+         1. BARRA SUPERIOR COMPACTA (Sorteo + Enlace Google Sheets + Actualizar)
          ===================================================================== -->
     <header class="sticky top-0 z-30 bg-red-950/95 backdrop-blur-md border-b border-amber-400/25 shadow-lg">
         <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-xs sm:text-sm font-medium text-amber-100 truncate">
                 <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 animate-ping shrink-0"></span>
                 <span class="truncate"><strong>Lotería del Táchira</strong> • 10:00 PM</span>
-                <span class="hidden md:inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-                    <span id="available-count-badge">1000</span> disponibles
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-950/90 border border-emerald-400/40 text-emerald-300 text-xs font-bold shrink-0">
+                    <span id="available-count-badge">1000</span> disp.
                 </span>
             </div>
 
             <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                <!-- Acceso Dueño / Organizador -->
-                <button id="org-toggle-btn" onclick="handleOrganizerToggle()" class="inline-flex items-center gap-1.5 text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 font-bold transition active:scale-95">
-                    <i data-lucide="lock" id="org-lock-icon" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span id="org-toggle-label">Acceso Dueño</span>
+                <span id="sync-status-text" class="hidden md:inline text-[11px] text-amber-200/80 font-medium">
+                    Listo para conectar
+                </span>
+
+                <!-- Botón para pegar o cambiar el enlace de Google Sheets al instante -->
+                <button onclick="openSheetModal()" class="inline-flex items-center gap-1.5 text-xs bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 px-3 py-1.5 rounded-full border border-amber-400/40 font-bold transition active:scale-95" title="Colocar enlace CSV de Google Sheets">
+                    <i data-lucide="sheet" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span>Enlace Sheets</span>
                 </button>
 
-                <!-- Configuración rápida -->
-                <button onclick="openConfigModal()" class="inline-flex items-center gap-1 text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-full border border-white/20 transition active:scale-95" title="Configurar WhatsApp y Clave">
-                    <i data-lucide="settings" class="w-3.5 h-3.5 text-amber-300"></i>
-                    <span id="header-wa-text" class="hidden sm:inline font-mono text-amber-200">+58 416-7308890</span>
+                <button onclick="syncWithGoogleSheet(true)" class="inline-flex items-center gap-1.5 text-xs bg-white/10 hover:bg-white/20 text-white px-2.5 py-1.5 rounded-full border border-white/20 font-bold transition active:scale-95" title="Actualizar disponibilidad">
+                    <i data-lucide="refresh-cw" id="sync-icon" class="w-3.5 h-3.5 text-amber-300"></i>
+                    <span class="hidden sm:inline">Actualizar</span>
                 </button>
-            </div>
-        </div>
-
-        <!-- PANEL INTELIGENTE DEL DUEÑO (Visible solo al ingresar con clave licoliquidev) -->
-        <div id="org-toolbar" class="hidden bg-amber-950 border-t border-amber-400/50 px-3 sm:px-5 py-3 shadow-inner">
-            <div class="max-w-6xl mx-auto space-y-3">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div class="flex flex-wrap items-center gap-2 text-xs text-amber-100">
-                        <span class="px-2.5 py-0.5 rounded-md bg-amber-400 text-red-950 font-extrabold uppercase tracking-wide">Modo Dueño Activo</span>
-                        <span>Toca números en la tabla para apartar o liberar (<strong id="reserved-count-text" class="text-amber-300">0</strong> apartados).</span>
-                    </div>
-                    <div class="flex flex-wrap items-center gap-1.5">
-                        <button onclick="copyReservedNumbers()" class="px-2.5 py-1.5 rounded-lg bg-white/15 hover:bg-white/25 text-white text-xs font-bold inline-flex items-center gap-1 border border-white/20">
-                            <i data-lucide="copy" class="w-3.5 h-3.5 text-amber-300"></i>
-                            <span>Copiar Lista</span>
-                        </button>
-                        <button onclick="exportReservedJSON()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="download" class="w-3.5 h-3.5"></i>
-                            <span>Respaldar</span>
-                        </button>
-                        <button onclick="document.getElementById('import-json-file').click()" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold inline-flex items-center gap-1">
-                            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-                            <span>Cargar</span>
-                        </button>
-                        <input type="file" id="import-json-file" accept=".json,application/json" class="hidden" onchange="importReservedJSON(event)">
-                        <button onclick="clearAllReserved()" class="px-2.5 py-1.5 rounded-lg bg-red-700/80 hover:bg-red-600 text-white text-xs font-bold inline-flex items-center gap-1 border border-red-400/30" title="Liberar todos los números apartados">
-                            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-                            <span>Liberar Todo</span>
-                        </button>
-                        <button onclick="exitOrganizerMode()" class="px-2.5 py-1.5 rounded-lg bg-black/50 hover:bg-black/70 text-amber-200 text-xs font-bold border border-amber-400/30">
-                            Cerrar Sesión
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Herramienta Rápida por Lotes -->
-                <div class="bg-black/30 rounded-xl p-2.5 border border-amber-400/25 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
-                    <div class="flex-1 flex items-center gap-2">
-                        <i data-lucide="zap" class="w-4 h-4 text-amber-300 shrink-0"></i>
-                        <input 
-                            type="text" 
-                            id="batch-numbers-input" 
-                            placeholder="Acción rápida: escribe o pega varios números (ej: 007, 015, 120, 777)..." 
-                            class="w-full bg-white text-gray-900 placeholder-gray-400 text-xs sm:text-sm font-bold px-3 py-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-400"
-                        >
-                    </div>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button onclick="processBatchNumbers('reserve')" class="flex-1 sm:flex-initial px-3 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-extrabold transition active:scale-95">
-                            Apartar Lote
-                        </button>
-                        <button onclick="processBatchNumbers('release')" class="flex-1 sm:flex-initial px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-extrabold transition active:scale-95">
-                            Liberar Lote
-                        </button>
-                    </div>
-                </div>
             </div>
         </div>
     </header>
@@ -241,7 +189,7 @@
                         </p>
                     </div>
 
-                    <!-- Leyenda de estados -->
+                    <!-- Leyenda de estados (Color natural, Dorado seleccionado, Naranja apartado/vendido) -->
                     <div class="flex flex-wrap items-center gap-3 text-xs font-bold">
                         <span class="inline-flex items-center gap-1.5 text-gray-700">
                             <span class="w-4 h-4 rounded bg-white border-2 border-gray-300"></span>
@@ -249,11 +197,11 @@
                         </span>
                         <span class="inline-flex items-center gap-1.5 text-amber-800">
                             <span class="w-4 h-4 rounded gold-gradient border border-amber-600"></span>
-                            Seleccionado
+                            Tu Selección
                         </span>
-                        <span class="inline-flex items-center gap-1.5 text-red-700">
-                            <span class="w-4 h-4 rounded bg-red-100 border border-red-400 flex items-center justify-center text-[10px] text-red-600 font-extrabold">✕</span>
-                            Apartado
+                        <span class="inline-flex items-center gap-1.5 text-orange-700">
+                            <span class="w-4 h-4 rounded bg-orange-500 border border-orange-600"></span>
+                            Apartado / Vendido
                         </span>
                     </div>
                 </div>
@@ -340,838 +288,43 @@
     </div>
 
     <!-- =====================================================================
-         5. MODAL DE CHECKOUT Y COMPROBANTE EN IMAGEN PARA WHATSAPP
+         5. MODAL PARA COLOCAR O PROBAR EL ENLACE DE GOOGLE SHEETS
          ===================================================================== -->
-    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto">
-        <div class="bg-white text-gray-900 rounded-3xl max-w-lg w-full shadow-2xl border-2 border-amber-400 overflow-hidden my-auto">
-            <div class="bg-red-950 text-white px-5 py-4 flex items-center justify-between border-b border-amber-400/30">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="sparkles" class="w-5 h-5 text-amber-300"></i>
-                    <h3 class="font-display text-xl font-bold">Tu Comprobante de Rifa</h3>
-                </div>
-                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-4 sm:p-5 space-y-4 max-h-[82vh] overflow-y-auto custom-scrollbar">
-                <!-- Datos opcionales del participante -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-xs font-extrabold text-gray-700 mb-1">Tu Nombre y Apellido</label>
-                        <input type="text" id="buyer-name" oninput="refreshReceiptPreview()" placeholder="Ej: Carlos Rodríguez" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-red-600">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-extrabold text-gray-700 mb-1">Tu Teléfono (Opcional)</label>
-                        <input type="tel" id="buyer-phone" oninput="refreshReceiptPreview()" placeholder="Ej: 0414-1234567" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-xl font-semibold focus:outline-none focus:ring-2 focus:ring-red-600">
-                    </div>
-                </div>
-
-                <!-- Vista previa de la imagen generada -->
-                <div class="bg-gray-100 p-2.5 rounded-2xl border border-gray-200 text-center">
-                    <p class="text-[11px] font-bold text-gray-500 uppercase tracking-wider mb-2">Vista previa de tu captura comprobante</p>
-                    <img id="receipt-preview-img" alt="Comprobante de Rifa" class="w-full rounded-xl shadow-md border border-gray-300 mx-auto">
-                </div>
-
-                <!-- Pasos claros para cerrar en WhatsApp -->
-                <div class="bg-amber-50 border border-amber-300 rounded-2xl p-3 text-xs text-amber-950 space-y-1">
-                    <p class="font-extrabold flex items-center gap-1.5">
-                        <i data-lucide="info" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                        ¿Cómo finalizar tu compra?
-                    </p>
-                    <p>1. Pulsa el botón verde: se descargará automáticamente esta imagen comprobante en tu teléfono/PC.</p>
-                    <p>2. Se abrirá el WhatsApp oficial con tus números listos; <strong>adjunta la imagen descargada</strong> para confirmar tu pago y apartarlos.</p>
-                </div>
-
-                <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
-                    <button onclick="downloadReceiptOnly()" class="px-4 py-3 rounded-2xl bg-gray-200 hover:bg-gray-300 text-gray-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="download" class="w-4 h-4"></i>
-                        <span>Solo Descargar</span>
-                    </button>
-                    <button onclick="sendOrderToWhatsApp()" class="flex-1 px-5 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-base font-bold shadow-lg flex items-center justify-center gap-2 transition active:scale-95">
-                        <i data-lucide="send" class="w-5 h-5"></i>
-                        <span>Descargar y Enviar a WhatsApp</span>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- =====================================================================
-         6. MODAL DE ACCESO DUEÑO (CLAVE: licoliquidev)
-         ===================================================================== -->
-    <div id="pin-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-white text-gray-900 rounded-3xl max-w-sm w-full shadow-2xl border-2 border-amber-400 overflow-hidden">
+    <div id="sheet-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="bg-white text-gray-900 rounded-3xl max-w-lg w-full shadow-2xl border-2 border-amber-400 overflow-hidden">
             <div class="bg-red-950 text-white px-5 py-4 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                    <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i>
-                    <h3 class="font-display text-lg font-bold">Acceso del Dueño</h3>
+                    <i data-lucide="sheet" class="w-5 h-5 text-amber-300"></i>
+                    <h3 class="font-display text-lg font-bold">Enlace de Google Sheets (CSV)</h3>
                 </div>
-                <button onclick="closePinModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white">
+                <button onclick="closeSheetModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white">
                     <i data-lucide="x" class="w-4 h-4"></i>
                 </button>
             </div>
-            <form onsubmit="submitOrganizerLogin(event)" class="p-5 space-y-4">
-                <p class="text-xs text-gray-600">Ingresa tu clave de administrador para marcar o liberar números apartados y vendidos.</p>
-                <div class="relative">
+            <form onsubmit="saveSheetUrlFromModal(event)" class="p-5 space-y-3.5">
+                <p class="text-xs text-gray-600 leading-relaxed">
+                    Pega aquí el enlace publicado en formato <strong>CSV (.csv)</strong> de la pestaña <strong>Publico_Web</strong> de tu hoja de Google Drive. También puedes dejarlo fijo en el código dentro de <code>RIFA_CONFIG.SHEET_CSV_URL</code>.
+                </p>
+                <div>
+                    <label class="block text-xs font-extrabold text-gray-800 mb-1">URL CSV de Google Sheets</label>
                     <input 
-                        type="password" 
-                        id="owner-password-input" 
-                        autocomplete="current-password"
-                        placeholder="Escribe tu clave de acceso..." 
-                        class="w-full pl-3.5 pr-10 py-2.5 text-sm border border-gray-300 rounded-xl font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-600"
+                        type="url" 
+                        id="sheet-url-input" 
+                        placeholder="https://docs.google.com/spreadsheets/d/.../pub?gid=...&single=true&output=csv" 
+                        class="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-gray-300 rounded-xl font-mono text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-600"
                         required
                     >
-                    <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700" title="Mostrar u ocultar clave">
-                        <i data-lucide="eye" id="eye-icon" class="w-4 h-4"></i>
+                </div>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeSheetModal()" class="px-4 py-2.5 rounded-xl bg-gray-200 hover:bg-gray-300 text-gray-800 text-xs font-bold">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-sm font-bold shadow-md transition active:scale-95">
+                        Guardar y Sincronizar
                     </button>
                 </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-red-800 hover:bg-red-700 text-white font-display text-base font-bold shadow-md transition active:scale-95">
-                    Entrar al Panel
-                </button>
             </form>
         </div>
     </div>
 
-    <!-- =====================================================================
-         7. MODAL DE CONFIGURACIÓN (WHATSAPP Y CAMBIO DE CLAVE)
-         ===================================================================== -->
-    <div id="config-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-        <div class="bg-white text-gray-900 rounded-3xl max-w-md w-full shadow-2xl border-2 border-amber-400 overflow-hidden">
-            <div class="bg-red-950 text-white px-5 py-4 flex items-center justify-between">
-                <div class="flex items-center gap-2">
-                    <i data-lucide="settings" class="w-5 h-5 text-amber-300"></i>
-                    <h3 class="font-display text-lg font-bold">Ajustes de la Rifa</h3>
-                </div>
-                <button onclick="closeConfigModal()" class="p-1 rounded-full bg-white/10 hover:bg-white/20 text-white">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-            <form onsubmit="saveAppConfig(event)" class="p-5 space-y-4">
-                <div>
-                    <label class="block text-xs font-extrabold text-gray-700 mb-1">Número de WhatsApp Receptor (con código de país, sin +)</label>
-                    <input type="text" id="config-wa-input" placeholder="Ej: 584167308890" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl font-mono font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-600" required>
-                    <p class="text-[11px] text-gray-500 mt-1">Ejemplo Venezuela: <strong>584167308890</strong></p>
-                </div>
-                <div>
-                    <label class="block text-xs font-extrabold text-gray-700 mb-1">Clave de Acceso del Dueño</label>
-                    <input type="text" id="config-pass-input" placeholder="licoliquidev" class="w-full px-3.5 py-2.5 text-sm border border-gray-300 rounded-xl font-bold text-gray-900 focus:outline-none focus:ring-2 focus:ring-red-600" required>
-                </div>
-                <button type="submit" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-display text-base font-bold shadow-md transition active:scale-95">
-                    Guardar Configuración
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- Canvas oculto para dibujar el comprobante en alta calidad -->
-    <canvas id="receipt-canvas" width="900" height="1060" class="hidden"></canvas>
-
-    <!-- =====================================================================
-         LÓGICA COMPLETA DE LA APLICACIÓN
-         ===================================================================== -->
-    <script>
-        const DEFAULT_CONFIG = {
-            whatsapp: '584167308890',
-            ownerPassword: 'licoliquidev',
-            ticketPrice: 3,
-            totalNumbers: 1000
-        };
-
-        const STORAGE_KEYS = {
-            RESERVED: 'gael_rifa_reserved_v2',
-            CONFIG: 'gael_rifa_config_v2'
-        };
-
-        let appConfig = loadConfig();
-        let reservedSet = loadReservedNumbers();
-        let selectedSet = new Set();
-        let currentCentury = 'ALL';
-        let searchQuery = '';
-        let isOrganizerMode = false;
-        let currentOrderCode = '';
-
-        function loadConfig() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.CONFIG));
-                return { ...DEFAULT_CONFIG, ...(saved || {}) };
-            } catch (e) {
-                return { ...DEFAULT_CONFIG };
-            }
-        }
-
-        function saveConfigToStorage() {
-            localStorage.setItem(STORAGE_KEYS.CONFIG, JSON.stringify(appConfig));
-        }
-
-        function loadReservedNumbers() {
-            try {
-                const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.RESERVED));
-                if (Array.isArray(saved)) {
-                    return new Set(saved.map(n => formatTicketNumber(n)).filter(Boolean));
-                }
-            } catch (e) {}
-            return new Set();
-        }
-
-        function saveReservedToStorage() {
-            const sorted = Array.from(reservedSet).sort();
-            localStorage.setItem(STORAGE_KEYS.RESERVED, JSON.stringify(sorted));
-            updateCounters();
-        }
-
-        function formatTicketNumber(val) {
-            const cleaned = String(val).replace(/\D/g, '');
-            if (!cleaned) return null;
-            const num = parseInt(cleaned, 10);
-            if (isNaN(num) || num < 0 || num > 999) return null;
-            return String(num).padStart(3, '0');
-        }
-
-        function formatWhatsAppDisplay(raw) {
-            const digits = String(raw).replace(/\D/g, '');
-            if (digits.startsWith('58') && digits.length === 12) {
-                return `+58 ${digits.slice(2, 5)}-${digits.slice(5)}`;
-            }
-            return `+${digits}`;
-        }
-
-        function showToast(message, type = 'info') {
-            const container = document.getElementById('toast-container');
-            const colors = {
-                success: 'bg-emerald-700 border-emerald-300 text-white',
-                warning: 'bg-amber-600 border-amber-200 text-white',
-                error: 'bg-red-800 border-red-300 text-white',
-                info: 'bg-gray-900 border-amber-400 text-white'
-            };
-            const el = document.createElement('div');
-            el.className = `${colors[type] || colors.info} border px-4 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-bold text-center transition-all duration-300`;
-            el.textContent = message;
-            container.appendChild(el);
-            setTimeout(() => {
-                el.style.opacity = '0';
-                el.style.transform = 'translateY(-8px)';
-                setTimeout(() => el.remove(), 300);
-            }, 3000);
-        }
-
-        function createSnowflakes() {
-            const container = document.getElementById('snow-container');
-            const flakes = ['❄', '❅', '•'];
-            for (let i = 0; i < 18; i++) {
-                const span = document.createElement('span');
-                span.className = 'snowflake';
-                span.textContent = flakes[i % flakes.length];
-                span.style.left = `${Math.random() * 100}%`;
-                span.style.fontSize = `${10 + Math.random() * 14}px`;
-                span.style.animationDuration = `${8 + Math.random() * 10}s`;
-                span.style.animationDelay = `${Math.random() * 6}s`;
-                container.appendChild(span);
-            }
-        }
-
-        function renderCenturyTabs() {
-            const container = document.getElementById('century-tabs');
-            const tabs = [
-                { id: 'ALL', label: 'Todos (000-999)' },
-                { id: '0', label: '000-099' },
-                { id: '1', label: '100-199' },
-                { id: '2', label: '200-299' },
-                { id: '3', label: '300-399' },
-                { id: '4', label: '400-499' },
-                { id: '5', label: '500-599' },
-                { id: '6', label: '600-699' },
-                { id: '7', label: '700-799' },
-                { id: '8', label: '800-899' },
-                { id: '9', label: '900-999' }
-            ];
-
-            container.innerHTML = tabs.map(tab => {
-                const active = currentCentury === tab.id;
-                return `
-                    <button 
-                        onclick="selectCentury('${tab.id}')"
-                        class="px-3 py-1.5 rounded-xl text-xs font-extrabold whitespace-nowrap transition ${
-                            active 
-                            ? 'bg-red-800 text-amber-300 shadow-sm' 
-                            : 'bg-white text-gray-700 border border-gray-200 hover:bg-amber-50'
-                        }"
-                    >
-                        ${tab.label}
-                    </button>
-                `;
-            }).join('');
-        }
-
-        function selectCentury(centuryId) {
-            currentCentury = centuryId;
-            renderCenturyTabs();
-            renderNumbersGrid();
-        }
-
-        function renderNumbersGrid() {
-            const grid = document.getElementById('numbers-grid');
-            const noResults = document.getElementById('no-results-box');
-            const fragment = document.createDocumentFragment();
-            let visibleCount = 0;
-
-            for (let i = 0; i < 1000; i++) {
-                const numStr = String(i).padStart(3, '0');
-
-                if (searchQuery) {
-                    if (!numStr.includes(searchQuery)) continue;
-                } else if (currentCentury !== 'ALL') {
-                    if (!numStr.startsWith(currentCentury)) continue;
-                }
-
-                visibleCount++;
-                const isReserved = reservedSet.has(numStr);
-                const isSelected = selectedSet.has(numStr);
-
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.dataset.num = numStr;
-                btn.onclick = () => handleNumberClick(numStr);
-
-                if (isReserved) {
-                    btn.className = isOrganizerMode
-                        ? 'py-2.5 rounded-xl bg-red-100 border-2 border-red-500 text-red-700 font-extrabold text-xs sm:text-sm line-through hover:bg-red-200 transition cursor-pointer'
-                        : 'py-2.5 rounded-xl bg-red-50 border border-red-200 text-red-400 font-bold text-xs sm:text-sm line-through cursor-not-allowed opacity-75';
-                    btn.textContent = numStr;
-                    btn.title = isOrganizerMode ? `Clic para liberar el ${numStr}` : `Número ${numStr} apartado`;
-                } else if (isSelected) {
-                    btn.className = 'py-2.5 rounded-xl gold-gradient border-2 border-amber-700 text-red-950 font-extrabold text-xs sm:text-sm shadow-md scale-[1.03] transition cursor-pointer';
-                    btn.textContent = numStr;
-                } else {
-                    btn.className = 'py-2.5 rounded-xl bg-white hover:bg-amber-50 border border-gray-300 hover:border-amber-500 text-gray-800 font-extrabold text-xs sm:text-sm transition active:scale-95 cursor-pointer';
-                    btn.textContent = numStr;
-                }
-
-                fragment.appendChild(btn);
-            }
-
-            grid.innerHTML = '';
-            grid.appendChild(fragment);
-            noResults.classList.toggle('hidden', visibleCount > 0);
-        }
-
-        function handleNumberClick(numStr) {
-            if (isOrganizerMode) {
-                if (reservedSet.has(numStr)) {
-                    reservedSet.delete(numStr);
-                    showToast(`Número ${numStr} liberado (Disponible)`, 'success');
-                } else {
-                    reservedSet.add(numStr);
-                    selectedSet.delete(numStr);
-                    showToast(`Número ${numStr} marcado como APARTADO`, 'warning');
-                }
-                saveReservedToStorage();
-                renderNumbersGrid();
-                updateCheckoutBar();
-                return;
-            }
-
-            if (reservedSet.has(numStr)) {
-                showToast(`El número ${numStr} ya está apartado. ¡Elige otro!`, 'error');
-                return;
-            }
-
-            if (selectedSet.has(numStr)) {
-                selectedSet.delete(numStr);
-            } else {
-                selectedSet.add(numStr);
-            }
-
-            renderNumbersGrid();
-            updateCheckoutBar();
-        }
-
-        function pickRandomNumbers(count) {
-            const available = [];
-            for (let i = 0; i < 1000; i++) {
-                const numStr = String(i).padStart(3, '0');
-                if (!reservedSet.has(numStr) && !selectedSet.has(numStr)) {
-                    available.push(numStr);
-                }
-            }
-
-            if (available.length === 0) {
-                showToast('No quedan más números disponibles.', 'warning');
-                return;
-            }
-
-            const toPick = Math.min(count, available.length);
-            const picked = [];
-            for (let i = 0; i < toPick; i++) {
-                const randIdx = Math.floor(Math.random() * available.length);
-                const chosen = available.splice(randIdx, 1)[0];
-                selectedSet.add(chosen);
-                picked.push(chosen);
-            }
-
-            renderNumbersGrid();
-            updateCheckoutBar();
-            showToast(`¡Suerte! Agregados: ${picked.join(', ')}`, 'success');
-        }
-
-        document.getElementById('search-input').addEventListener('input', (e) => {
-            searchQuery = e.target.value.replace(/\D/g, '').slice(0, 3);
-            e.target.value = searchQuery;
-            document.getElementById('clear-search-btn').classList.toggle('hidden', !searchQuery);
-            renderNumbersGrid();
-        });
-
-        function clearSearch() {
-            searchQuery = '';
-            const input = document.getElementById('search-input');
-            input.value = '';
-            document.getElementById('clear-search-btn').classList.add('hidden');
-            renderNumbersGrid();
-        }
-
-        function clearClientSelection() {
-            selectedSet.clear();
-            renderNumbersGrid();
-            updateCheckoutBar();
-        }
-
-        function updateCounters() {
-            const reservedCount = reservedSet.size;
-            const availableCount = 1000 - reservedCount;
-            document.getElementById('available-count-badge').textContent = availableCount;
-            document.getElementById('reserved-count-text').textContent = reservedCount;
-            document.getElementById('header-wa-text').textContent = formatWhatsAppDisplay(appConfig.whatsapp);
-        }
-
-        function updateCheckoutBar() {
-            const count = selectedSet.size;
-            const total = count * appConfig.ticketPrice;
-            const sorted = Array.from(selectedSet).sort();
-
-            document.getElementById('bar-ticket-count').textContent = count;
-            document.getElementById('bar-total-usd').textContent = `${total}$`;
-
-            const previewEl = document.getElementById('bar-selected-preview');
-            const clearBtn = document.getElementById('bar-clear-btn');
-            const checkoutBtn = document.getElementById('open-checkout-btn');
-
-            if (count === 0) {
-                previewEl.textContent = 'Elige tus números en el tablero (3$ c/u)';
-                clearBtn.classList.add('hidden');
-                checkoutBtn.disabled = true;
-            } else {
-                previewEl.textContent = `Números: ${sorted.join(', ')}`;
-                clearBtn.classList.remove('hidden');
-                checkoutBtn.disabled = false;
-            }
-
-            const promoCounter = document.getElementById('promo-counter');
-            const promoBar = document.getElementById('promo-bar');
-            const promoLabel = document.getElementById('promo-label');
-
-            const pct = Math.min(100, Math.round((count / 11) * 100));
-            promoBar.style.width = `${pct}%`;
-
-            if (count >= 11) {
-                promoCounter.textContent = `${count} tickets ✅`;
-                promoLabel.textContent = '¡BOTELLA BUCHANAN\'S DESBLOQUEADA! 🥃';
-                promoLabel.className = 'text-emerald-300 font-extrabold';
-            } else {
-                promoCounter.textContent = `${count} / 11`;
-                promoLabel.textContent = `Faltan ${11 - count} para el bono Buchanan's`;
-                promoLabel.className = 'text-amber-200';
-            }
-        }
-
-        function handleOrganizerToggle() {
-            if (isOrganizerMode) {
-                exitOrganizerMode();
-                return;
-            }
-            document.getElementById('owner-password-input').value = '';
-            const modal = document.getElementById('pin-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => document.getElementById('owner-password-input').focus(), 100);
-        }
-
-        function closePinModal() {
-            const modal = document.getElementById('pin-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function togglePasswordVisibility() {
-            const input = document.getElementById('owner-password-input');
-            input.type = input.type === 'password' ? 'text' : 'password';
-        }
-
-        function submitOrganizerLogin(e) {
-            e.preventDefault();
-            const entered = document.getElementById('owner-password-input').value.trim();
-            if (entered === appConfig.ownerPassword) {
-                isOrganizerMode = true;
-                closePinModal();
-                document.getElementById('org-toolbar').classList.remove('hidden');
-                document.getElementById('org-toggle-label').textContent = 'Dueño Activo';
-                document.getElementById('org-lock-icon').setAttribute('data-lucide', 'unlock');
-                lucide.createIcons();
-                renderNumbersGrid();
-                showToast('Bienvenido al panel del dueño', 'success');
-            } else {
-                showToast('Clave incorrecta. Intenta de nuevo.', 'error');
-            }
-        }
-
-        function exitOrganizerMode() {
-            isOrganizerMode = false;
-            document.getElementById('org-toolbar').classList.add('hidden');
-            document.getElementById('org-toggle-label').textContent = 'Acceso Dueño';
-            document.getElementById('org-lock-icon').setAttribute('data-lucide', 'lock');
-            lucide.createIcons();
-            renderNumbersGrid();
-            showToast('Saliste del Modo Dueño', 'info');
-        }
-
-        function processBatchNumbers(action) {
-            const input = document.getElementById('batch-numbers-input');
-            const rawTokens = input.value.split(/[\s,;.-]+/).filter(Boolean);
-            const validNums = rawTokens.map(formatTicketNumber).filter(Boolean);
-
-            if (validNums.length === 0) {
-                showToast('Escribe al menos un número válido (000 al 999).', 'warning');
-                return;
-            }
-
-            let changed = 0;
-            validNums.forEach(num => {
-                if (action === 'reserve') {
-                    if (!reservedSet.has(num)) {
-                        reservedSet.add(num);
-                        selectedSet.delete(num);
-                        changed++;
-                    }
-                } else {
-                    if (reservedSet.has(num)) {
-                        reservedSet.delete(num);
-                        changed++;
-                    }
-                }
-            });
-
-            input.value = '';
-            saveReservedToStorage();
-            renderNumbersGrid();
-            updateCheckoutBar();
-
-            if (action === 'reserve') {
-                showToast(`${changed} número(s) marcados como APARTADOS.`, 'warning');
-            } else {
-                showToast(`${changed} número(s) LIBERADOS y disponibles.`, 'success');
-            }
-        }
-
-        function clearAllReserved() {
-            if (reservedSet.size === 0) {
-                showToast('No hay números apartados actualmente.', 'info');
-                return;
-            }
-            if (confirm(`¿Seguro que deseas liberar los ${reservedSet.size} números apartados y dejar toda la tabla disponible?`)) {
-                reservedSet.clear();
-                saveReservedToStorage();
-                renderNumbersGrid();
-                showToast('Todos los números fueron liberados.', 'success');
-            }
-        }
-
-        function copyReservedNumbers() {
-            const sorted = Array.from(reservedSet).sort();
-            if (sorted.length === 0) {
-                showToast('Aún no tienes números apartados para copiar.', 'info');
-                return;
-            }
-            const text = `🎟️ *NÚMEROS APARTADOS - RIFA GAEL PÉREZ* (${sorted.length}/1000):\n${sorted.join(', ')}`;
-            navigator.clipboard.writeText(text).then(() => {
-                showToast('Lista copiada al portapapeles.', 'success');
-            }).catch(() => {
-                showToast('No se pudo copiar automáticamente.', 'error');
-            });
-        }
-
-        function exportReservedJSON() {
-            const payload = {
-                rifa: 'Gran Rifa Navideña De Gael Pérez',
-                fechaRespaldo: new Date().toISOString(),
-                totalApartados: reservedSet.size,
-                apartados: Array.from(reservedSet).sort()
-            };
-            const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `respaldo-rifa-gael-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            showToast('Archivo de respaldo descargado.', 'success');
-        }
-
-        function importReservedJSON(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                try {
-                    const data = JSON.parse(e.target.result);
-                    const list = Array.isArray(data) ? data : data.apartados;
-                    if (!Array.isArray(list)) throw new Error('Formato inválido');
-                    reservedSet = new Set(list.map(formatTicketNumber).filter(Boolean));
-                    reservedSet.forEach(n => selectedSet.delete(n));
-                    saveReservedToStorage();
-                    renderNumbersGrid();
-                    updateCheckoutBar();
-                    showToast(`Respaldo cargado: ${reservedSet.size} apartados.`, 'success');
-                } catch (err) {
-                    showToast('El archivo seleccionado no es un respaldo válido.', 'error');
-                }
-                event.target.value = '';
-            };
-            reader.readAsText(file);
-        }
-
-        function openConfigModal() {
-            document.getElementById('config-wa-input').value = appConfig.whatsapp;
-            document.getElementById('config-pass-input').value = appConfig.ownerPassword;
-            const modal = document.getElementById('config-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeConfigModal() {
-            const modal = document.getElementById('config-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function saveAppConfig(e) {
-            e.preventDefault();
-            const waClean = document.getElementById('config-wa-input').value.replace(/\D/g, '');
-            const newPass = document.getElementById('config-pass-input').value.trim();
-
-            if (waClean.length < 10) {
-                showToast('Ingresa un número de WhatsApp válido con código de país.', 'error');
-                return;
-            }
-            if (!newPass) {
-                showToast('La clave no puede estar vacía.', 'error');
-                return;
-            }
-
-            appConfig.whatsapp = waClean;
-            appConfig.ownerPassword = newPass;
-            saveConfigToStorage();
-            updateCounters();
-            closeConfigModal();
-            showToast('Configuración guardada correctamente.', 'success');
-        }
-
-        function openCheckoutModal() {
-            if (selectedSet.size === 0) return;
-            currentOrderCode = 'GP-' + Math.random().toString(36).substring(2, 7).toUpperCase();
-            refreshReceiptPreview();
-            const modal = document.getElementById('checkout-modal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function closeCheckoutModal() {
-            const modal = document.getElementById('checkout-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function generateReceiptDataURL() {
-            const canvas = document.getElementById('receipt-canvas');
-            const ctx = canvas.getContext('2d');
-            const sorted = Array.from(selectedSet).sort();
-            const totalUsd = sorted.length * appConfig.ticketPrice;
-            const buyerName = document.getElementById('buyer-name').value.trim() || 'Participante';
-            const buyerPhone = document.getElementById('buyer-phone').value.trim();
-            const nowStr = new Date().toLocaleString('es-VE', { dateStyle: 'short', timeStyle: 'short' });
-
-            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
-            grad.addColorStop(0, '#7F0914');
-            grad.addColorStop(1, '#3D0308');
-            ctx.fillStyle = grad;
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.strokeStyle = '#FBBF24';
-            ctx.lineWidth = 10;
-            ctx.strokeRect(24, 24, canvas.width - 48, canvas.height - 48);
-
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = 'bold 46px sans-serif';
-            ctx.textAlign = 'center';
-            ctx.fillText('GRAN RIFA NAVIDEÑA', canvas.width / 2, 105);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.font = 'bold 32px sans-serif';
-            ctx.fillText('DE GAEL PÉREZ', canvas.width / 2, 150);
-
-            ctx.fillStyle = '#FCA5A5';
-            ctx.font = '22px sans-serif';
-            ctx.fillText('Lotería del Táchira • 10:00 PM | 1er Premio: 1.000$', canvas.width / 2, 192);
-
-            ctx.fillStyle = '#FFFFFF';
-            ctx.beginPath();
-            ctx.roundRect(54, 225, canvas.width - 108, 690, 26);
-            ctx.fill();
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#6B7280';
-            ctx.font = 'bold 20px sans-serif';
-            ctx.fillText(`REF: ${currentOrderCode}`, 88, 275);
-
-            ctx.textAlign = 'right';
-            ctx.fillText(nowStr, canvas.width - 88, 275);
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#111827';
-            ctx.font = 'bold 28px sans-serif';
-            ctx.fillText(`Cliente: ${buyerName}`, 88, 325);
-
-            if (buyerPhone) {
-                ctx.fillStyle = '#4B5563';
-                ctx.font = '22px sans-serif';
-                ctx.fillText(`Teléfono: ${buyerPhone}`, 88, 360);
-            }
-
-            ctx.strokeStyle = '#E5E7EB';
-            ctx.lineWidth = 2;
-            ctx.beginPath();
-            ctx.moveTo(88, 385);
-            ctx.lineTo(canvas.width - 88, 385);
-            ctx.stroke();
-
-            ctx.fillStyle = '#991B1B';
-            ctx.font = 'bold 26px sans-serif';
-            ctx.fillText(`NÚMEROS SELECCIONADOS (${sorted.length}):`, 88, 430);
-
-            const cols = 6;
-            const chipW = 110;
-            const chipH = 52;
-            const gapX = 14;
-            const gapY = 14;
-            const startX = 88;
-            const startY = 455;
-            const maxVisible = 30;
-
-            sorted.slice(0, maxVisible).forEach((num, idx) => {
-                const r = Math.floor(idx / cols);
-                const c = idx % cols;
-                const x = startX + c * (chipW + gapX);
-                const y = startY + r * (chipH + gapY);
-
-                ctx.fillStyle = '#FEF3C7';
-                ctx.strokeStyle = '#D97706';
-                ctx.lineWidth = 2.5;
-                ctx.beginPath();
-                ctx.roundRect(x, y, chipW, chipH, 12);
-                ctx.fill();
-                ctx.stroke();
-
-                ctx.fillStyle = '#78350F';
-                ctx.font = 'bold 26px monospace';
-                ctx.textAlign = 'center';
-                ctx.fillText(num, x + chipW / 2, y + 35);
-            });
-
-            if (sorted.length > maxVisible) {
-                ctx.textAlign = 'left';
-                ctx.fillStyle = '#6B7280';
-                ctx.font = 'bold 22px sans-serif';
-                ctx.fillText(`... y ${sorted.length - maxVisible} números más en el mensaje.`, startX, startY + 5 * (chipH + gapY) + 25);
-            }
-
-            ctx.fillStyle = '#065F46';
-            ctx.beginPath();
-            ctx.roundRect(88, 795, canvas.width - 176, 92, 18);
-            ctx.fill();
-
-            ctx.textAlign = 'left';
-            ctx.fillStyle = '#A7F3D0';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText(`${sorted.length} Ticket(s) x ${appConfig.ticketPrice}$`, 115, 835);
-
-            if (sorted.length >= 11) {
-                ctx.fillStyle = '#FDE68A';
-                ctx.font = 'bold 19px sans-serif';
-                ctx.fillText('🥃 ¡CALIFICA PARA BOTELLA BUCHANAN\'S!', 115, 868);
-            } else {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = '18px sans-serif';
-                ctx.fillText('Comprobante sujeto a validación de pago', 115, 868);
-            }
-
-            ctx.textAlign = 'right';
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = 'bold 48px sans-serif';
-            ctx.fillText(`TOTAL: ${totalUsd}$`, canvas.width - 115, 858);
-
-            ctx.textAlign = 'center';
-            ctx.fillStyle = '#FDE68A';
-            ctx.font = 'bold 22px sans-serif';
-            ctx.fillText('¡Envía esta captura a nuestro WhatsApp para confirmar tu jugada!', canvas.width / 2, 985);
-
-            return canvas.toDataURL('image/png');
-        }
-
-        function refreshReceiptPreview() {
-            const dataUrl = generateReceiptDataURL();
-            document.getElementById('receipt-preview-img').src = dataUrl;
-        }
-
-        function downloadReceiptOnly() {
-            const dataUrl = generateReceiptDataURL();
-            const link = document.createElement('a');
-            link.href = dataUrl;
-            link.download = `Ticket-Rifa-Gael-${currentOrderCode}.png`;
-            link.click();
-            showToast('Comprobante descargado en tu dispositivo.', 'success');
-        }
-
-        function sendOrderToWhatsApp() {
-            downloadReceiptOnly();
-
-            const sorted = Array.from(selectedSet).sort();
-            const totalUsd = sorted.length * appConfig.ticketPrice;
-            const buyerName = document.getElementById('buyer-name').value.trim();
-
-            let msg = `🎄 *GRAN RIFA NAVIDEÑA DE GAEL PÉREZ* 🎄\n`;
-            msg += `📌 *Ref:* ${currentOrderCode}\n`;
-            if (buyerName) msg += `👤 *Nombre:* ${buyerName}\n`;
-            msg += `🎟️ *Números (${sorted.length}):* ${sorted.join(', ')}\n`;
-            msg += `💵 *Total a pagar:* ${totalUsd}$\n`;
-            if (sorted.length >= 11) {
-                msg += `🥃 *Bono activo:* Más de 10 tickets (Botella de Buchanan's)\n`;
-            }
-            msg += `\n📎 _Adjunto mi captura de comprobante para realizar el pago y apartarlos._`;
-
-            const waNumber = String(appConfig.whatsapp).replace(/\D/g, '');
-            const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
-
-            setTimeout(() => {
-                window.open(waUrl, '_blank');
-            }, 350);
-        }
-
-        window.addEventListener('DOMContentLoaded', () => {
-            createSnowflakes();
-            renderCenturyTabs();
-            renderNumbersGrid();
-            updateCounters();
-            updateCheckoutBar();
-            lucide.createIcons();
-        });
-    </script>
-</body>
-</html>
+    <!-- ================================

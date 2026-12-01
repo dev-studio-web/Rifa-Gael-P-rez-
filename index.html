@@ -136,25 +136,24 @@
                 </div>
             </div>
 
-            <!-- Bono Buchanan's con Barra Dinámica -->
-            <div class="mt-2.5 rounded-2xl bg-red-950/90 border border-amber-400/50 px-3 py-2 sm:px-5 sm:py-2.5 flex flex-col sm:flex-row items-center justify-between gap-2 shadow-lg">
-                <div class="flex items-center gap-2 text-left">
-                    <div class="w-8 h-8 rounded-xl gold-gradient text-red-950 flex items-center justify-center shrink-0 shadow">
-                        <i data-lucide="gift" class="w-4 h-4"></i>
+            <!-- Premio Especial: Navidad Buchanan's (Jugadores Pronto Pago) -->
+            <div class="mt-2.5 rounded-2xl bg-red-950/90 border border-amber-400/50 px-3.5 py-2.5 sm:px-5 sm:py-3 flex items-center justify-between gap-3 shadow-lg">
+                <div class="flex items-center gap-3 text-left">
+                    <div class="w-9 h-9 rounded-xl gold-gradient text-red-950 flex items-center justify-center shrink-0 shadow">
+                        <i data-lucide="gift" class="w-5 h-5"></i>
                     </div>
-                    <p class="text-xs sm:text-sm font-semibold text-white leading-snug">
-                        El comprador con <span class="text-amber-300 font-extrabold underline"> pronto pago </span> participará <span class="text-amber-300 font-extrabold"> por una botella de Buchanan's</span> 3 días antes del sorteo del premio mayor.
-                    </p
-                </div>
-                <div class="w-full sm:w-56 shrink-0 bg-black/40 rounded-xl px-3 py-1.5 border border-white/10">
-                    <div class="flex justify-between text-[11px] font-bold mb-1">
-                        <span id="promo-label" class="text-amber-200">Meta: 11+ tickets</span>
-                        <span id="promo-counter" class="text-white">0 / 11</span>
-                    </div>
-                    <div class="w-full h-2 bg-white/15 rounded-full overflow-hidden">
-                        <div id="promo-bar" class="h-full gold-gradient transition-all duration-300 rounded-full" style="width: 0%"></div>
+                    <div class="leading-snug">
+                        <p class="text-[11px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300">
+                            Premio Especial • Navidad Buchanan's
+                        </p>
+                        <p class="text-xs sm:text-sm font-semibold text-white">
+                            El comprador con <span class="text-amber-300 font-extrabold underline">pronto pago</span> participará <span class="text-amber-300 font-extrabold">por una botella de Buchanan's</span> 3 días antes del sorteo del premio mayor.
+                        </p>
                     </div>
                 </div>
+                <span class="hidden md:inline-flex items-center px-3 py-1 rounded-full bg-amber-400/15 border border-amber-300/40 text-amber-200 text-xs font-extrabold whitespace-nowrap shrink-0">
+                    Pronto Pago 🥃
+                </span>
             </div>
         </section>
 
@@ -214,11 +213,10 @@
                             <i data-lucide="dices" class="w-4 h-4 text-amber-600"></i>
                             Azar:
                         </span>
-                        <div class="grid grid-cols-4 gap-1.5 w-full">
+                        <div class="grid grid-cols-3 gap-1.5 w-full">
                             <button onclick="pickRandomNumbers(1)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+1</button>
                             <button onclick="pickRandomNumbers(3)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+3</button>
                             <button onclick="pickRandomNumbers(5)" class="py-1.5 bg-white hover:bg-amber-500 hover:text-white text-amber-950 border border-amber-300 rounded-lg text-xs font-extrabold transition active:scale-95">+5</button>
-                            <button onclick="pickRandomNumbers(11)" class="py-1.5 bg-gradient-to-r from-amber-500 to-red-600 text-white rounded-lg text-xs font-extrabold shadow-sm hover:opacity-95 transition active:scale-95" title="11 tickets para ganar botella de Buchanan's">+11 🥃</button>
                         </div>
                     </div>
                 </div>
@@ -617,23 +615,6 @@
                 clearBtn.classList.remove('hidden');
                 checkoutBtn.disabled = false;
             }
-
-            const promoCounter = document.getElementById('promo-counter');
-            const promoBar = document.getElementById('promo-bar');
-            const promoLabel = document.getElementById('promo-label');
-
-            const pct = Math.min(100, Math.round((count / 11) * 100));
-            promoBar.style.width = `${pct}%`;
-
-            if (count >= 11) {
-                promoCounter.textContent = `${count} tickets ✅`;
-                promoLabel.textContent = '¡BOTELLA BUCHANAN\'S DESBLOQUEADA! 🥃';
-                promoLabel.className = 'text-emerald-300 font-extrabold';
-            } else {
-                promoCounter.textContent = `${count} / 11`;
-                promoLabel.textContent = `Faltan ${11 - count} para el bono Buchanan's`;
-                promoLabel.className = 'text-amber-200';
-            }
         }
 
         function openCheckoutModal() {
@@ -764,15 +745,9 @@
             ctx.font = 'bold 22px sans-serif';
             ctx.fillText(`${sorted.length} Ticket(s) x ${RIFA_CONFIG.TICKET_PRICE}$`, 115, 835);
 
-            if (sorted.length >= 11) {
-                ctx.fillStyle = '#FDE68A';
-                ctx.font = 'bold 19px sans-serif';
-                ctx.fillText('🥃 ¡CALIFICA PARA BOTELLA BUCHANAN\'S!', 115, 868);
-            } else {
-                ctx.fillStyle = '#FFFFFF';
-                ctx.font = '18px sans-serif';
-                ctx.fillText('Comprobante sujeto a validación de pago', 115, 868);
-            }
+            ctx.fillStyle = '#FFFFFF';
+            ctx.font = '18px sans-serif';
+            ctx.fillText('Navidad Buchanan\'s: activa para pronto pago', 115, 868);
 
             ctx.textAlign = 'right';
             ctx.fillStyle = '#FDE68A';
@@ -813,9 +788,7 @@
             if (buyerName) msg += `👤 *Nombre:* ${buyerName}\n`;
             msg += `🎟️ *Números (${sorted.length}):* ${sorted.join(', ')}\n`;
             msg += `💵 *Total a pagar:* ${totalUsd}$\n`;
-            if (sorted.length >= 11) {
-                msg += `🥃 *Bono activo:* Más de 10 tickets (Botella de Buchanan's)\n`;
-            }
+            msg += `🥃 *Premio especial:* Navidad Buchanan's (pronto pago)\n`;
             msg += `\n📎 _Adjunto mi captura de comprobante para realizar el pago y apartarlos._`;
 
             const waUrl = `https://wa.me/${RIFA_CONFIG.WHATSAPP}?text=${encodeURIComponent(msg)}`;
